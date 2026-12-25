@@ -3,1481 +3,1466 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giáng Sinh Lấp Lánh — Gửi Đào Thị Ngọc Diệp (từ Trúc)</title>
+  <title>Giáng Sinh An Lành — Gửi Đào Thị Ngọc Diệp</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-night: #060918;
-      --pink-pastel: #ff9ec4;
-      --gold-warm: #ffd166;
+      --bg-night-top: #070d24;
+      --bg-night-mid: #12204a;
+      --bg-night-low: #1e2d5c;
+      --accent-pink: #ff8fb8;
+      --accent-gold: #ffd466;
+      --glass-bg: rgba(13, 22, 48, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.16);
     }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background: radial-gradient(circle at top, #131c46 0%, #070b1e 55%, #030510 100%);
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: #070d24;
       color: #f8fafc;
-      min-height: 100vh;
-      overflow-x: hidden;
+      user-select: none;
     }
-    .font-serif-display {
-      font-family: 'Playfair Display', serif;
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
     }
+
+    /* Glassmorphism panels */
     .glass-panel {
-      background: rgba(11, 18, 46, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    }
-    .btn-glow-pink {
-      background: linear-gradient(135deg, #ff7eb3 0%, #ff4d8d 55%, #e11d74 100%);
-      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-    }
-    .btn-glow-pink:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(255, 77, 141, 0.52);
-      filter: brightness(1.06);
-    }
-    .btn-glow-pink:active { transform: translateY(0) scale(0.98); }
-
-    .btn-glow-gold {
-      background: linear-gradient(135deg, #ffe082 0%, #ffca28 55%, #f59e0b 100%);
-      color: #1e1b4b;
-      box-shadow: 0 8px 24px rgba(255, 202, 40, 0.32);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn-glow-gold:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(255, 202, 40, 0.5);
-    }
-    .btn-chip {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: all 0.16s ease;
-    }
-    .btn-chip:hover {
-      background: rgba(255, 158, 196, 0.2);
-      border-color: rgba(255, 158, 196, 0.55);
-      transform: translateY(-1px);
-    }
-    .btn-chip.active {
-      background: linear-gradient(135deg, rgba(255, 126, 179, 0.35), rgba(255, 209, 102, 0.25));
-      border-color: #ffd166;
-      color: #fff;
-      box-shadow: 0 0 16px rgba(255, 209, 102, 0.28);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
 
-    /* Custom scrollbar for scene strip & messages */
-    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
-    .thin-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 999px; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255, 158, 196, 0.45); border-radius: 999px; }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    .glass-panel.day-mode {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(30, 58, 95, 0.16);
+      color: #10233e;
+      box-shadow: 0 10px 28px rgba(16, 35, 62, 0.14);
     }
-    .float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
 
-    @keyframes pulseGift {
-      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55); }
-      50% { transform: scale(1.06) rotate(-2deg); box-shadow: 0 0 28px 8px rgba(255, 77, 141, 0.45); }
+    /* Wish bubble toast */
+    @keyframes popWish {
+      0% { transform: translate(-50%, 10px) scale(0.9); opacity: 0; }
+      14% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      84% { transform: translate(-50%, -6px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -18px) scale(0.96); opacity: 0; }
     }
-    .gift-pulse { animation: pulseGift 1.8s ease-in-out infinite; }
+
+    .wish-toast {
+      animation: popWish 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar for letter & archive */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 143, 184, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Scene canvas */
+    #sceneCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Pulse glow on interactive hint */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 102, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 212, 102, 0); }
+    }
+    .pulse-gold {
+      animation: softPulse 2.4s infinite;
+    }
   </style>
 </head>
-<body class="selection:bg-pink-400/30 selection:text-pink-100">
+<body>
+  <div id="app" class="relative w-full h-full overflow-hidden">
+    <!-- Full-viewport 2D interactive Christmas canvas -->
+    <canvas id="sceneCanvas"></canvas>
 
-  <!-- Toast / Message Box (no alert()) -->
-  <div id="toastBox" class="fixed top-4 right-4 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
-
-  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
-    <!-- Top Header -->
-    <header class="glass-panel rounded-3xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-rose-500 to-amber-300 flex items-center justify-center text-2xl shadow-lg shrink-0">
-          🎄
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">
-              Giáng Sinh Lấp Lánh — Gửi Đào Thị Ngọc Diệp
-            </h1>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-200">
-              từ Trúc • bà - tui
-            </span>
-          </div>
-          <p class="text-xs text-slate-300 truncate">
-            Truyện tranh tương tác 14 cảnh • Cảnh đêm rực rỡ • Nhấn vào bầu trời, ngôi sao & vật thể để khám phá
-          </p>
+    <!-- Top Control Bar -->
+    <header class="fixed top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+      <div id="brandBadge" class="glass-panel pointer-events-auto rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
+        <span class="text-lg">🎄</span>
+        <div class="leading-tight">
+          <div class="text-xs sm:text-sm font-semibold tracking-wide">Gửi Đào Thị Ngọc Diệp</div>
+          <div id="sceneCounter" class="text-[11px] opacity-80">Cảnh 1 / 14 • Đêm Giáng Sinh</div>
         </div>
       </div>
 
-      <!-- Quick Sky & Audio Controls -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="flex items-center bg-white/5 p-1 rounded-2xl border border-white/10" role="group" aria-label="Chuyển bầu trời">
-          <button id="skyNightBtn" data-sky="night" class="btn-chip active px-3 py-1.5 rounded-xl text-xs font-semibold">🌙 Đêm</button>
-          <button id="skySunsetBtn" data-sky="sunset" class="btn-chip px-3 py-1.5 rounded-xl text-xs font-semibold">🌅 Hoàng hôn</button>
-          <button id="skyDayBtn" data-sky="day" class="btn-chip px-3 py-1.5 rounded-xl text-xs font-semibold">☀️ Sáng</button>
-        </div>
-
-        <button id="musicBtn" class="btn-chip px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 text-amber-200">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <button id="btnMusic" type="button" class="glass-panel rounded-xl px-3 py-2 text-xs sm:text-sm font-medium hover:scale-[1.03] active:scale-95 transition flex items-center gap-1.5" title="Bật/Tắt nhạc Noel">
           <span id="musicIcon">🎵</span>
-          <span id="musicLabel">Nhạc Noel: Tắt</span>
+          <span id="musicLabel" class="hidden sm:inline">Nhạc Noel</span>
         </button>
 
-        <button id="starBurstBtn" class="btn-chip px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 text-pink-200">
-          <span>✨</span>
-          <span>Nhấn sao</span>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.35" class="hidden md:block w-20 accent-pink-400 cursor-pointer" title="Âm lượng nhạc" />
+
+        <button id="btnSky" type="button" class="glass-panel rounded-xl px-3 py-2 text-xs sm:text-sm font-medium hover:scale-[1.03] active:scale-95 transition flex items-center gap-1.5" title="Đổi trời Đêm / Sáng">
+          <span id="skyIcon">🌙</span>
+          <span id="skyLabel" class="hidden sm:inline">Đêm</span>
         </button>
 
-        <button id="holdHandsBtn" class="btn-chip px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 text-rose-200">
-          <span>🤝</span>
-          <span id="holdHandsLabel">Nắm tay: Bật</span>
+        <button id="btnStroll" type="button" class="glass-panel rounded-xl px-3 py-2 text-xs sm:text-sm font-medium hover:scale-[1.03] active:scale-95 transition flex items-center gap-1.5" title="Ngắm phố đêm hai đứa nắm tay">
+          <span>🏙️</span>
+          <span class="hidden sm:inline">Ngắm phố</span>
         </button>
 
-        <button id="zoomCityBtn" class="btn-chip px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 text-sky-200">
-          <span>🔭</span>
-          <span id="zoomCityLabel">Ngắm phố</span>
+        <button id="btnOverview" type="button" class="glass-panel rounded-xl px-3 py-2 text-xs sm:text-sm font-medium hover:scale-[1.03] active:scale-95 transition flex items-center gap-1.5" title="Xem toàn cảnh & mốc 14 cảnh">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">Toàn cảnh</span>
+        </button>
+
+        <button id="btnMailbox" type="button" class="glass-panel rounded-xl px-3 py-2 text-xs sm:text-sm font-medium hover:scale-[1.03] active:scale-95 transition flex items-center gap-1.5" title="Lưu trữ tin nhắn gửi Trúc">
+          <span>💌</span>
+          <span class="hidden sm:inline">Gửi Trúc</span>
+          <span id="msgBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-pink-500/80 text-white">0</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Stage + Dialogue -->
-    <section class="glass-panel rounded-3xl overflow-hidden">
-      <!-- Scene Progress Strip (14 Scenes) -->
-      <div class="px-4 py-2.5 border-b border-white/10 bg-black/20 flex items-center justify-between gap-3">
-        <div id="sceneStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll py-1 flex-1"></div>
-        <div id="sceneCounter" class="text-xs font-bold text-amber-300 shrink-0 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-300/30">
-          Cảnh 1 / 14
-        </div>
-      </div>
+    <!-- Floating Wish Toast Container -->
+    <div id="wishContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none w-[92vw] max-w-md flex flex-col items-center gap-2"></div>
 
-      <!-- Interactive Canvas Stage -->
-      <div class="relative w-full aspect-[16/9] min-h-[340px] max-h-[68vh] bg-[#060918] select-none overflow-hidden">
-        <canvas id="stageCanvas" class="w-full h-full block cursor-pointer"></canvas>
-
-        <!-- Top-left Scene Badge -->
-        <div class="absolute top-3 left-3 sm:top-4 sm:left-4 pointer-events-none flex flex-col gap-1.5">
-          <div id="sceneBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-bold text-pink-200 shadow-lg">
-            ✨ Cảnh 1: Đêm Giáng Sinh Lấp Lánh
-          </div>
-          <div id="interactionHint" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-950/65 backdrop-blur-md border border-amber-300/30 text-[11px] text-amber-200">
-            💡 Bấm vào sao băng, cây thông, ngôi nhà, người tuyết, bướm hoặc hộp quà để xem phản hồi!
-          </div>
-        </div>
-
-        <!-- Floating Object Reaction Bubble -->
-        <div id="objectBubble" class="hidden absolute top-4 right-4 max-w-xs px-4 py-2.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-pink-300/45 text-xs sm:text-sm text-pink-100 shadow-2xl pointer-events-none">
-        </div>
-
-        <!-- Scene 1 Overlay CTA -->
-        <div id="startOverlay" class="absolute inset-0 flex items-center justify-center bg-slate-950/35 backdrop-blur-[2px] transition-opacity duration-300">
-          <div class="text-center px-6 py-6 rounded-3xl bg-slate-950/75 border border-pink-300/35 shadow-2xl max-w-md mx-4 float-slow">
-            <div class="text-4xl mb-2">❄️🦋🎄</div>
-            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-1.5">
-              Giáng Sinh Cho Ngọc Diệp
-            </h2>
-            <p class="text-xs sm:text-sm text-pink-100/90 mb-5 leading-relaxed">
-              Có Trúc ngáo chạy lon ton bắt bướm, hái hoa tặng Diệp, rồi hai đứa nắm tay nhau đi ngắm phố đêm lấp lánh nha.
-            </p>
-            <div class="flex items-center justify-center gap-3 flex-wrap">
-              <button id="startStoryBtn" class="btn-glow-pink px-6 py-3 rounded-2xl text-sm font-extrabold text-white">
-                ▶ Bắt đầu câu chuyện
-              </button>
-              <button id="quickViewCityBtn" class="btn-glow-gold px-5 py-3 rounded-2xl text-sm font-extrabold">
-                🏙️ Ngắm phố đêm
-              </button>
+    <!-- Story Subtitle & Quick Actions Dock -->
+    <section class="fixed bottom-3 left-3 right-3 z-30 flex flex-col items-center gap-2 pointer-events-none">
+      <!-- Narrative Box -->
+      <div id="storyBox" class="glass-panel pointer-events-auto w-full max-w-3xl rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 transition-all">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span id="sceneTag" class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-pink-400/25 text-pink-200 font-semibold">Mở đầu</span>
+              <span id="speakerLabel" class="text-xs font-medium text-amber-200">Người kể chuyện</span>
             </div>
+            <p id="storyText" class="text-sm sm:text-[15px] leading-relaxed font-normal"></p>
           </div>
-        </div>
-
-        <!-- Scene 13 Gift CTA Button -->
-        <button id="openGiftBtn" class="hidden gift-pulse absolute bottom-5 right-5 sm:bottom-7 sm:right-8 z-20 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-400 to-rose-500 text-slate-950 font-extrabold text-sm sm:text-base flex items-center gap-2 border-2 border-white/80">
-          <span>🎁</span>
-          <span>Diệp nhấn mở quà Giáng sinh!</span>
-        </button>
-      </div>
-
-      <!-- Dialogue & Navigation Bar -->
-      <div class="p-4 sm:p-5 bg-gradient-to-b from-slate-950/60 to-slate-950/90 border-t border-white/10 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1.5 flex-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="speakerTag" class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-pink-500/25 text-pink-200 border border-pink-300/40">
-                Người kể chuyện
-              </span>
-              <span id="moodTag" class="text-[11px] text-amber-200/90 font-medium">
-                Biểu cảm: Lấp lánh
-              </span>
-            </div>
-            <p id="dialogueText" class="text-sm sm:text-base text-slate-100 leading-relaxed font-medium"></p>
-          </div>
-
-          <!-- Primary Navigation Buttons -->
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <button id="prevBtn" class="btn-chip px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-1.5">
-              <span>←</span>
-              <span>Quay lại</span>
-            </button>
-            <button id="nextBtn" class="btn-glow-pink px-5 py-2.5 rounded-2xl text-sm font-extrabold text-white flex items-center gap-1.5">
-              <span>Tiếp theo</span>
-              <span>→</span>
-            </button>
-            <button id="jumpGiftBtn" class="btn-glow-gold px-4 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1.5">
-              <span>🎁</span>
-              <span>Tới hộp quà</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lower Grid: Gift & Letter + Message Vault for Truc -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- Gift & Sincere Letter (Scene 13 & 14 highlight) -->
-      <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl">💌</span>
-            <div>
-              <h3 class="font-serif-display text-lg sm:text-xl font-bold text-amber-200">
-                Lời Chúc & Bức Thư Thú Nhận Của Trúc
-              </h3>
-              <p class="text-xs text-slate-300">Mở quà ở Cảnh 13 hoặc đọc thư chân thành ở Cảnh 14</p>
-            </div>
-          </div>
-          <button id="goLetterBtn" class="btn-chip px-3 py-1.5 rounded-xl text-xs font-bold text-pink-200">
-            Mở Cảnh 14
+          <button id="btnOpenLetterQuick" type="button" class="hidden shrink-0 rounded-xl bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 font-semibold text-xs sm:text-sm px-3 py-2 shadow-lg hover:brightness-110 active:scale-95 transition">
+            🎁 Mở thư
           </button>
         </div>
 
-        <!-- Gift Wish Box -->
-        <div id="giftWishCard" class="rounded-2xl p-4 bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-amber-400/20 border border-amber-300/40 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🎁 Lời chúc Giáng sinh ý nghĩa nhất</span>
-            <span id="giftStatus" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-pink-100">Chưa mở quà</span>
-          </div>
-          <p id="giftWishText" class="text-sm text-pink-50 leading-relaxed">
-            Nhấn vào hộp quà ở Cảnh 13 (hoặc nút mở quà) để bật mí lời chúc Giáng sinh dành riêng cho Đào Thị Ngọc Diệp nha!
-          </p>
-        </div>
-
-        <!-- Confession Letter -->
-        <div class="rounded-2xl p-4 sm:p-5 bg-slate-950/65 border border-pink-300/25 space-y-3 text-sm text-slate-100 leading-relaxed">
-          <p class="font-bold text-pink-300">Gửi bà — Đào Thị Ngọc Diệp,</p>
-          <p>
-            Thật ra tui biết tui <span class="text-amber-300 font-semibold">ngáo, ngố, khùng khùng, không chững chạc</span> lắm. Nhiều lúc chạy lon ton bắt bướm hay hái mấy bông hoa vớ vẩn làm bà nhăn mặt kêu “Ngáo!” hoài à.
-          </p>
-          <p>
-            Nhưng mà tui như vậy tui quen rùi, chưa chững chạc được liền nên <span class="text-pink-300 font-semibold">bà thông cảm nha</span>. Nếu có gì làm bà khó chịu, bực mình hay buồn lòng, <span class="text-amber-200 font-semibold">bà cứ nói thẳng với tui nha</span>, đừng giữ trong lòng một mình.
-          </p>
-          <p class="text-pink-200 italic font-medium">
-            Chúc bà mùa Giáng sinh thật ấm áp, bình yên, cười nhiều hơn và luôn rạng rỡ như ánh đèn đêm nay. — Trúc (đeo kính, hơi ngáo nhưng thương bà lắm).
-          </p>
-        </div>
-      </div>
-
-      <!-- Message Vault: Diệp -> Trúc (LocalStorage) -->
-      <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2.5">
-              <span class="text-2xl">📮</span>
-              <div>
-                <h3 class="font-serif-display text-lg sm:text-xl font-bold text-pink-200">
-                  Hộp Lưu Trữ Tin Nhắn Diệp Gửi Trúc
-                </h3>
-                <p class="text-xs text-slate-300">Tự động lưu LocalStorage • Có thể thêm, xóa, sao chép & xuất JSON</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="copyAllBtn" class="btn-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold">📋 Sao chép</button>
-              <button id="exportJsonBtn" class="btn-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold">⬇️ Xuất JSON</button>
-            </div>
+        <!-- Navigation & Timeline Dots -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btnStart" type="button" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow hover:brightness-110 active:scale-95 transition">
+              ▶ Bắt đầu
+            </button>
+            <button id="btnPrev" type="button" class="rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 active:scale-95 transition">
+              ← Trước
+            </button>
+            <button id="btnNext" type="button" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold bg-amber-300 text-slate-950 hover:bg-amber-200 active:scale-95 transition pulse-gold">
+              Tiếp theo →
+            </button>
           </div>
 
-          <form id="messageForm" class="space-y-2.5">
-            <div class="flex gap-2 flex-col sm:flex-row">
-              <input id="msgAuthor" type="text" value="Đào Thị Ngọc Diệp" placeholder="Tên người gửi..."
-                class="sm:w-48 px-3.5 py-2.5 rounded-2xl bg-slate-950/70 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400" />
-              <select id="msgTag" class="px-3.5 py-2.5 rounded-2xl bg-slate-950/70 border border-white/15 text-sm text-pink-100 focus:outline-none focus:border-pink-400">
-                <option value="💌 Gửi Trúc ngáo">💌 Gửi Trúc ngáo</option>
-                <option value="😤 Nhắc nhở nhẹ">😤 Nhắc nhở nhẹ</option>
-                <option value="🎄 Chúc Giáng sinh">🎄 Chúc Giáng sinh</option>
-                <option value="🫶 Cảm ơn thầm">🫶 Cảm ơn thầm</option>
-              </select>
-            </div>
-            <div class="flex gap-2">
-              <textarea id="msgInput" rows="2" placeholder="Viết lời nhắn, lời phàn nàn dễ thương hoặc điều bà muốn nói với Trúc..."
-                class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-950/70 border border-white/15 text-sm text-white focus:outline-none focus:border-pink-400 resize-none"></textarea>
-              <button type="submit" class="btn-glow-pink px-4 rounded-2xl text-sm font-extrabold text-white shrink-0">
-                Gửi
-              </button>
-            </div>
-          </form>
+          <div id="timelineDots" class="flex items-center gap-1 overflow-x-auto max-w-full py-1"></div>
         </div>
-
-        <div id="messageList" class="space-y-2 max-h-64 overflow-y-auto thin-scroll pr-1"></div>
       </div>
     </section>
+
+    <!-- Interactive Letter Modal (Scene 14 / Gift) -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+      <div class="glass-panel relative w-full max-w-xl max-h-[86vh] rounded-3xl p-5 sm:p-7 overflow-y-auto custom-scroll border-amber-200/30">
+        <button id="closeLetter" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg" aria-label="Đóng thư">✕</button>
+
+        <div class="text-center mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-400/20 text-pink-200 text-xs font-medium mb-2">
+            ✨ Quà Giáng Sinh Dành Riêng Cho Diệp ✨
+          </div>
+          <h2 class="font-script text-3xl sm:text-4xl text-amber-200">Gửi Đào Thị Ngọc Diệp,</h2>
+        </div>
+
+        <div class="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-100/95">
+          <p>
+            Giáng sinh tới rồi, tui làm góc nhỏ này để gửi cho bà — người bạn cùng đi qua năm cuối cấp 12 đầy áp lực nhưng cũng nhiều kỷ niệm vui không đếm xuể.
+          </p>
+          <p>
+            Ngoài đời tui vốn hay nói mấy chuyện tào lao không đâu vào đâu, nhoi nhoi vậy thôi chứ chẳng có màn chạy bắt bướm hay hái hoa lãng mạn như phim đâu. Thú thật là tui vẫn còn hơi <strong>ngáo, ngố</strong> và chưa chững chạc được như nhiều người. Tui quen thế rồi nên đôi khi chưa đủ tinh tế, mong bà thông cảm cho tui nha. Nếu có chỗ nào làm bà khó chịu hay thấy mệt, bà cứ nói thẳng với tui, đừng giữ trong lòng nhennn.
+          </p>
+          <p>
+            Năm 12 này vất vả lắm, nên tui chỉ mong mọi điều dịu dàng nhất sẽ tìm đến bà: học đâu nhớ đó, làm bài tự tin, giữ vững phong độ để chạm tay vào ngôi trường mơ ước. Chúc bà một mùa Giáng sinh thật ấm áp, gia đình bình an, nụ cười luôn rạng rỡ và dù sau này có bận rộn đến mấy vẫn giữ được sự đáng yêu vốn có.
+          </p>
+          <p class="text-right font-script text-2xl text-pink-300 pt-1">
+            Thương mến,<br />Trúc (đứa hay nhoi của bà) 🎄❄️
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+          <button id="btnLetterReply" type="button" class="rounded-xl px-4 py-2 text-sm font-semibold bg-gradient-to-r from-pink-500 to-amber-300 text-slate-950 hover:brightness-110 transition">
+            💌 Viết lời nhắn gửi lại Trúc
+          </button>
+          <button id="btnLetterCloseBottom" type="button" class="rounded-xl px-4 py-2 text-sm font-medium bg-white/10 hover:bg-white/20 transition">
+            Quay lại ngắm phố
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Modal (14 scenes + object legend) -->
+    <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+      <div class="glass-panel relative w-full max-w-3xl max-h-[85vh] rounded-3xl p-5 sm:p-6 overflow-y-auto custom-scroll">
+        <button id="closeOverview" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">✕</button>
+        <h3 class="text-xl font-bold text-amber-200 mb-1">🗺️ Toàn Cảnh 14 Khung Hình Giáng Sinh</h3>
+        <p class="text-xs sm:text-sm opacity-80 mb-4">
+          Mẹo: Bà có thể nhấn trực tiếp lên <strong>Ngôi sao</strong>, <strong>Ngôi sao băng</strong>, <strong>Cây thông</strong>, <strong>Ngôi nhà</strong>, <strong>Người tuyết</strong> hoặc <strong>Hộp quà</strong> trên màn hình để nhận lời chúc riêng.
+        </p>
+        <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Mailbox Modal (LocalStorage message archive for Diệp -> Trúc) -->
+    <div id="mailboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+      <div class="glass-panel relative w-full max-w-xl max-h-[86vh] rounded-3xl p-5 sm:p-6 overflow-y-auto custom-scroll">
+        <button id="closeMailbox" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">✕</button>
+        <h3 class="text-xl font-bold text-pink-200 mb-1">💌 Hộp Lưu Trữ Tin Nhắn Của Diệp</h3>
+        <p class="text-xs sm:text-sm opacity-80 mb-4">
+          Tin nhắn được lưu ngay trên trình duyệt của bà để tiện xem lại, sao chép hoặc tải file <code class="text-amber-200">.txt</code> gửi cho Trúc.
+        </p>
+
+        <form id="messageForm" class="space-y-3 mb-5">
+          <textarea id="messageInput" rows="3" placeholder="Viết vài dòng cho Trúc nghe đi bà (chê nó ngáo cũng được, hoặc dặn dò gì cũng lưu ở đây)..." class="w-full rounded-2xl bg-slate-900/70 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-pink-400"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="submit" class="rounded-xl px-4 py-2 text-sm font-semibold bg-gradient-to-r from-pink-500 to-rose-400 text-white hover:brightness-110 transition">
+              Lưu tin nhắn
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="btnCopyMessages" type="button" class="rounded-xl px-3 py-2 text-xs sm:text-sm bg-white/10 hover:bg-white/20 transition">
+                Sao chép
+              </button>
+              <button id="btnDownloadMessages" type="button" class="rounded-xl px-3 py-2 text-xs sm:text-sm bg-amber-300 text-slate-950 font-semibold hover:bg-amber-200 transition">
+                Tải .txt
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="messageList" class="space-y-2.5"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. Web Audio API Christmas Synthesizer (No external audio files needed)
-    // =========================================================================
-    class ChristmasAudio {
-      constructor() {
-        this.ctx = null;
-        this.playing = false;
-        this.timer = null;
-        this.step = 0;
-        // Gentle Jingle Bells + Silent Night motif (MIDI notes)
-        this.melody = [
-          76, 76, 76, 0, 76, 76, 76, 0, 76, 79, 72, 74, 76, 0, 0, 0,
-          77, 77, 77, 77, 77, 76, 76, 76, 76, 74, 74, 76, 74, 0, 79, 0,
-          79, 77, 76, 74, 72, 0, 0, 0, 79, 77, 76, 74, 71, 0, 0, 0
-        ];
-      }
-      ensureCtx() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
+    (() => {
+      'use strict';
+
+      // =========================================================
+      // 1. STORY DATA (14 SCENES)
+      // =========================================================
+      const SCENES = [
+        {
+          id: 1,
+          tag: 'Mở đầu',
+          speaker: 'Người kể chuyện',
+          title: 'Đêm Giáng Sinh rực rỡ',
+          text: 'Tuyết đầu mùa khẽ rơi trên con phố nhỏ. Một góc Giáng sinh dành riêng cho Đào Thị Ngọc Diệp đã sẵn sàng — nhấn Bắt đầu để cùng bước vào câu chuyện nhé.',
+          mode: 'intro',
+          trucExpr: 'happy',
+          diepExpr: 'warm',
+          holdingHands: false,
+          showGift: false
+        },
+        {
+          id: 2,
+          tag: 'Khoảnh khắc nhoi',
+          speaker: 'Người kể chuyện',
+          title: 'Trúc chạy lon ton trên tuyết',
+          text: 'Vừa thấy ánh đèn lấp lánh, Trúc đã chạy lon ton băng qua thảm tuyết trắng, mắt sau cặp kính sáng rỡ như gặp chuyện gì hay ho lắm.',
+          mode: 'run',
+          trucExpr: 'excited',
+          diepExpr: 'warm',
+          holdingHands: false,
+          showGift: false
+        },
+        {
+          id: 3,
+          tag: 'Bắt bướm & hái hoa',
+          speaker: 'Trúc',
+          title: 'Đuổi theo bướm ánh sáng',
+          text: 'Ngoài đời tui hay nói tào lao rồi nhoi vậy thôi, chứ làm gì có chuyện bắt bướm hái hoa điệu đà. Nhưng hôm nay cứ giả vờ hái một bông hoa tuyết tặng bà cho có không khí!',
+          mode: 'catch',
+          trucExpr: 'silly',
+          diepExpr: 'curious',
+          holdingHands: false,
+          showGift: false
+        },
+        {
+          id: 4,
+          tag: 'Trao hoa',
+          speaker: 'Trúc',
+          title: 'Chạy lại dúi hoa cho Diệp',
+          text: 'Nè bà, bông hoa Giáng sinh phiên bản giới hạn của tui đó. Cầm lấy đi, đừng có làm lơ công sức chạy mấy vòng của tui.',
+          mode: 'offer',
+          trucExpr: 'silly',
+          diepExpr: 'surprised',
+          holdingHands: false,
+          showGift: false
+        },
+        {
+          id: 5,
+          tag: 'Phản ứng kinh điển',
+          speaker: 'Diệp',
+          title: 'Cau mày kêu Ngáo rồi cười thầm',
+          text: 'Diệp nhận bông hoa, nhíu mày kêu "Ngáo!" một tiếng rõ gọn, rồi khẽ quay mặt đi giấu nụ cười cảm ơn thầm vì thấy đứa bạn này vẫn chẳng bao giờ hết nhoi.',
+          mode: 'tease',
+          trucExpr: 'silly',
+          diepExpr: 'annoyed_smile',
+          holdingHands: false,
+          showGift: false
+        },
+        {
+          id: 6,
+          tag: 'Đồng hành',
+          speaker: 'Người kể chuyện',
+          title: 'Nắm tay nhau bước đi',
+          text: 'Hết trêu nhau rồi hai đứa nắm tay nhau bước chậm trên con đường phủ tuyết, nghe tiếng bước chân hòa vào gió đêm dịu êm.',
+          mode: 'walk_together',
+          trucExpr: 'happy',
+          diepExpr: 'warm',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 7,
+          tag: 'Quảng trường',
+          speaker: 'Người kể chuyện',
+          title: 'Cây thông & ngôi sao 5 cánh',
+          text: 'Trước mặt là cây thông Noel rực rỡ với ngôi sao năm cánh tỏa sáng trên đỉnh. Nhấn vào ngôi sao hoặc cây thông để nhận lời chúc nhé.',
+          mode: 'tree',
+          trucExpr: 'excited',
+          diepExpr: 'happy',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 8,
+          tag: 'Ấm áp',
+          speaker: 'Người kể chuyện',
+          title: 'Ngôi nhà ánh đèn vàng',
+          text: 'Bên vệ đường, ngôi nhà nhỏ hắt ánh đèn vàng ấm áp qua khung cửa sổ, gợi cảm giác bình yên sau những ngày ôn bài căng thẳng.',
+          mode: 'house',
+          trucExpr: 'warm',
+          diepExpr: 'warm',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 9,
+          tag: 'Dễ thương',
+          speaker: 'Người kể chuyện',
+          title: 'Chào người tuyết',
+          text: 'Người tuyết đội mũ đỏ đứng cười hiền giữa quảng trường, như đang cổ vũ tinh thần cho hai cô gái nhỏ.',
+          mode: 'snowman',
+          trucExpr: 'silly',
+          diepExpr: 'happy',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 10,
+          tag: 'Điều ước',
+          speaker: 'Người kể chuyện',
+          title: 'Ngôi sao băng lướt qua',
+          text: 'Ngước lên bầu trời đêm, một vệt sao băng vừa xé ngang màn tuyết. Nhấn vào bầu trời hoặc ngôi sao băng để gửi điều ước của bà.',
+          mode: 'shooting_star',
+          trucExpr: 'warm',
+          diepExpr: 'surprised',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 11,
+          tag: 'Ngắm phố',
+          speaker: 'Người kể chuyện',
+          title: 'Dạo phố đêm tuyết rơi',
+          text: 'Ánh đèn phố phản chiếu trên nền tuyết trắng, hai đứa nắm tay nhau đi chậm lại để lưu giữ trọn vẹn sự bình yên này.',
+          mode: 'stroll',
+          trucExpr: 'happy',
+          diepExpr: 'warm',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 12,
+          tag: 'Năm cuối cấp',
+          speaker: 'Trúc',
+          title: 'Lời chúc lớp 12 rực rỡ',
+          text: 'Năm 12 rồi, chúc bà bút sắc lòng an, đề nào cũng trúng tủ, điểm số bứt phá và đỗ đúng nguyện vọng bà mong ước nhất.',
+          mode: 'grade12',
+          trucExpr: 'warm',
+          diepExpr: 'happy',
+          holdingHands: true,
+          showGift: false
+        },
+        {
+          id: 13,
+          tag: 'Bất ngờ',
+          speaker: 'Người kể chuyện',
+          title: 'Hộp quà lấp lánh chờ Diệp',
+          text: 'Ở cuối con đường, một hộp quà viền ruy băng vàng khẽ phát sáng. Nhấn vào hộp quà để mở lá thư từ Trúc nhé.',
+          mode: 'gift_ready',
+          trucExpr: 'excited',
+          diepExpr: 'surprised',
+          holdingHands: true,
+          showGift: true
+        },
+        {
+          id: 14,
+          tag: 'Tâm sự',
+          speaker: 'Trúc',
+          title: 'Bức thư Giáng sinh',
+          text: 'Tui vẫn hơi ngáo, ngố, và chưa chững chạc đâu, nhưng lời chúc dành cho bà là thật lòng nhất và nếu bà cần thì tui lúc nào cũng nghiêm túc và đưa ra lời khuyên tốt nhất cho bà. Nhấn vào hộp quà hoặc "Mở thư" để đọc trọn vẹn nhé.',
+          mode: 'letter',
+          trucExpr: 'warm',
+          diepExpr: 'warm',
+          holdingHands: true,
+          showGift: true
         }
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-      }
-      midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-      playChime(freq = 880, duration = 0.18, gainVal = 0.06, type = 'sine') {
-        try {
-          this.ensureCtx();
+      ];
+
+      // =========================================================
+      // 2. WISHES FOR INTERACTIVE OBJECTS (GRADE 12 FOCUS)
+      // =========================================================
+      const OBJECT_WISHES = {
+        star: [
+          '⭐ Ngôi sao năm cánh chúc Diệp năm 12 tỏa sáng rực rỡ, thi đâu đỗ đó!',
+          '✨ Chúc bà giữ vững sự tự tin và bình tĩnh trong mọi kỳ thi sắp tới.'
+        ],
+        tree: [
+          '🎄 Cây thông Noel gửi Diệp thật nhiều sức khỏe, năng lượng tích cực và điểm cao.',
+          '❄️ Mong mọi nỗ lực âm thầm của bà suốt năm 12 đều được đền đáp xứng đáng.'
+        ],
+        house: [
+          '🏡 Ngôi nhà ấm áp chúc gia đình Diệp luôn bình an, quây quần và ngập tiếng cười.',
+          '🕯️ Sau những giờ học căng thẳng, mong bà luôn có một nơi để thấy nhẹ lòng.'
+        ],
+        snowman: [
+          '⛄ Người tuyết chúc Diệp bớt áp lực, ngủ đủ giấc và cười nhiều hơn mỗi ngày.',
+          '🧣 Giữ ấm thật kỹ nha bà, mùa đông này phải thật khỏe để chạy nước rút.'
+        ],
+        shootingStar: [
+          '🌠 Sao băng vừa đi ngang: ước gì Diệp chạm tay đúng nguyện vọng mơ ước!',
+          '💫 Điều ước năm 12 của bà chắc chắn sẽ hóa thành hiện thực.'
+        ],
+        gift: [
+          '🎁 Hộp quà Giáng sinh chứa trọn lời chúc an lành và một bức thư nhỏ từ Trúc.',
+          '🎀 Mở quà ra đọc thư đi bà, có vài lời thật lòng đang đợi.'
+        ]
+      };
+
+      // =========================================================
+      // 3. WEB AUDIO API CHRISTMAS CAROL SYNTHESIZER
+      // =========================================================
+      class CarolPlayer {
+        constructor() {
+          this.ctx = null;
+          this.playing = false;
+          this.volume = 0.35;
+          this.timer = null;
+          this.step = 0;
+          // Jingle Bells melody (freq in Hz, beats)
+          this.notes = [
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+            [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+            [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+            [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2]
+          ];
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        }
+
+        playTone(freq, duration) {
+          if (!this.ctx || !this.playing || this.volume <= 0.001) return;
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          osc.type = type;
+          osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now);
+
+          const peak = Math.min(0.14, this.volume * 0.22);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.92);
+
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(now);
-          osc.stop(now + duration + 0.03);
-        } catch (_) {}
-      }
-      toggle() {
-        if (this.playing) {
-          this.stop();
-          return false;
+          osc.stop(now + duration);
         }
-        this.ensureCtx();
-        this.playing = true;
-        const tick = () => {
-          if (!this.playing) return;
-          const note = this.melody[this.step % this.melody.length];
-          if (note > 0) {
-            this.playChime(this.midiToFreq(note), 0.34, 0.035, 'triangle');
+
+        toggle() {
+          this.ensureContext();
+          this.playing = !this.playing;
+          if (this.playing) {
+            this.scheduleNext();
+          } else if (this.timer) {
+            clearTimeout(this.timer);
+            this.timer = null;
           }
+          return this.playing;
+        }
+
+        scheduleNext() {
+          if (!this.playing) return;
+          const [freq, beats] = this.notes[this.step % this.notes.length];
+          const duration = beats * 0.34;
+          this.playTone(freq, duration);
           this.step++;
-          this.timer = setTimeout(tick, 290);
-        };
-        tick();
-        return true;
+          this.timer = setTimeout(() => this.scheduleNext(), duration * 1000);
+        }
       }
-      stop() {
-        this.playing = false;
-        if (this.timer) clearTimeout(this.timer);
+
+      // =========================================================
+      // 4. APPLICATION STATE & DOM REFERENCES
+      // =========================================================
+      const STORAGE_KEY = 'diep_christmas_messages_v1';
+      const carol = new CarolPlayer();
+
+      const state = {
+        sceneIndex: 0,
+        isNight: true,
+        time: 0,
+        snowflakes: [],
+        sparkles: [],
+        butterflies: [],
+        shootingStars: [],
+        hitboxes: {},
+        wishIdx: {},
+        messages: []
+      };
+
+      const canvas = document.getElementById('sceneCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const ui = {
+        sceneCounter: document.getElementById('sceneCounter'),
+        sceneTag: document.getElementById('sceneTag'),
+        speakerLabel: document.getElementById('speakerLabel'),
+        storyText: document.getElementById('storyText'),
+        timelineDots: document.getElementById('timelineDots'),
+        wishContainer: document.getElementById('wishContainer'),
+        brandBadge: document.getElementById('brandBadge'),
+        storyBox: document.getElementById('storyBox'),
+        skyIcon: document.getElementById('skyIcon'),
+        skyLabel: document.getElementById('skyLabel'),
+        musicIcon: document.getElementById('musicIcon'),
+        musicLabel: document.getElementById('musicLabel'),
+        volumeSlider: document.getElementById('volumeSlider'),
+        msgBadge: document.getElementById('msgBadge'),
+        btnOpenLetterQuick: document.getElementById('btnOpenLetterQuick'),
+        letterModal: document.getElementById('letterModal'),
+        overviewModal: document.getElementById('overviewModal'),
+        overviewGrid: document.getElementById('overviewGrid'),
+        mailboxModal: document.getElementById('mailboxModal'),
+        messageForm: document.getElementById('messageForm'),
+        messageInput: document.getElementById('messageInput'),
+        messageList: document.getElementById('messageList')
+      };
+
+      // =========================================================
+      // 5. PARTICLES & RESIZE
+      // =========================================================
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-    }
-    const audio = new ChristmasAudio();
 
-    // =========================================================================
-    // 2. Story Data (14 Detailed Scenes)
-    // =========================================================================
-    const SCENES = [
-      {
-        id: 1, title: 'Đêm Giáng Sinh Lấp Lánh', badge: '✨ Cảnh 1: Mở màn đêm Giáng sinh',
-        speaker: 'Người kể chuyện', mood: 'Lấp lánh',
-        text: 'Đêm Giáng sinh rực rỡ đèn vàng, tuyết rơi nhẹ trên phố. Ở góc đường lấp lánh, Trúc ngáo và Diệp chuẩn bị bắt đầu một chuyến dạo chơi đáng nhớ.',
-        truc: { x: 0.36, y: 0.78, action: 'wave', expr: 'sparkle', facing: 1 },
-        diep: { x: 0.56, y: 0.79, action: 'idle', expr: 'happy', facing: -1 },
-        mode: 'intro'
-      },
-      {
-        id: 2, title: 'Trúc Đuổi Bướm Phát Sáng', badge: '🦋 Cảnh 2: Chạy lon ton bắt bướm',
-        speaker: 'Trúc (đeo kính)', mood: 'Chạy lon ton',
-        text: '“Ê bà Diệp! Nhìn kìa, có mấy con bướm phát sáng trong đêm! Tui chạy lon ton bắt cho bà coi liền đây!”',
-        truc: { x: 0.62, y: 0.77, action: 'run', expr: 'excited', facing: 1 },
-        diep: { x: 0.28, y: 0.79, action: 'idle', expr: 'blank', facing: 1 },
-        mode: 'butterflies'
-      },
-      {
-        id: 3, title: 'Hái Hoa Mùa Đông Tặng Diệp', badge: '🌸 Cảnh 3: Hái hoa tặng Diệp',
-        speaker: 'Trúc (đeo kính)', mood: 'Vui tươi',
-        text: 'Tui hái được cả bó hoa mùa đông lấp lánh nè! Chạy về giơ ra trước mặt Diệp với vẻ mặt tự hào hết nấc.',
-        truc: { x: 0.44, y: 0.78, action: 'offer', expr: 'excited', facing: 1 },
-        diep: { x: 0.58, y: 0.79, action: 'idle', expr: 'blank', facing: -1 },
-        mode: 'flower'
-      },
-      {
-        id: 4, title: 'Diệp Kêu "Ngáo!"', badge: '😤 Cảnh 4: Phồng má kêu Ngáo',
-        speaker: 'Diệp', mood: 'Khó chịu giả vờ',
-        text: '“Ngáo!! Đêm đông lạnh muốn xỉu mà bà còn chạy đi hái hoa bắt bướm, làm tui đứng đợi nãy giờ!”',
-        truc: { x: 0.41, y: 0.78, action: 'offer', expr: 'blank', facing: 1 },
-        diep: { x: 0.57, y: 0.79, action: 'pout', expr: 'annoyed', facing: -1 },
-        mode: 'flower'
-      },
-      {
-        id: 5, title: 'Cười Cảm Ơn Thầm', badge: '💕 Cảnh 5: Cười thầm cảm ơn',
-        speaker: 'Người kể chuyện', mood: 'Cười thầm cảm ơn',
-        text: 'Miệng thì kêu Ngáo cho oai vậy thôi, chứ Diệp quay sang cười cảm ơn thầm, mấy trái tim nhỏ xinh cứ thế bay lơ lửng.',
-        truc: { x: 0.42, y: 0.78, action: 'idle', expr: 'happy', facing: 1 },
-        diep: { x: 0.56, y: 0.79, action: 'blush', expr: 'secretSmile', facing: -1 },
-        mode: 'hearts'
-      },
-      {
-        id: 6, title: 'Nắm Tay Bước Đi', badge: '🤝 Cảnh 6: Nắm tay nhau dạo phố',
-        speaker: 'Trúc (đeo kính)', mood: 'Vui tươi',
-        text: 'Nắm tay nhau đi nha bà! Tay chân hai đứa vung đồng bộ nhịp nhàng giữa con đường rực đèn Giáng sinh.',
-        truc: { x: 0.45, y: 0.78, action: 'walk', expr: 'happy', facing: 1 },
-        diep: { x: 0.55, y: 0.79, action: 'walk', expr: 'happy', facing: 1 },
-        mode: 'holdHands'
-      },
-      {
-        id: 7, title: 'Ngôi Nhà Ấm Áp', badge: '🏠 Cảnh 7: Ngôi nhà cửa sổ vàng',
-        speaker: 'Diệp', mood: 'Lấp lánh',
-        text: 'Ngôi nhà nhỏ có ánh đèn vàng ấm áp quá trời. Nhìn qua khung cửa sổ là thấy mùi bánh quy và trà nóng rồi.',
-        truc: { x: 0.36, y: 0.78, action: 'walk', expr: 'sparkle', facing: 1 },
-        diep: { x: 0.46, y: 0.79, action: 'walk', expr: 'happy', facing: 1 },
-        mode: 'house'
-      },
-      {
-        id: 8, title: 'Cây Thông Noel Khổng Lồ', badge: '🎄 Cảnh 8: Bên cây thông lấp lánh',
-        speaker: 'Người kể chuyện', mood: 'Lấp lánh',
-        text: 'Hai đứa dừng chân trước cây thông Noel khổng lồ tỏa sáng rực rỡ. Nhấn vào cây thông để bật sáng thêm đèn nha!',
-        truc: { x: 0.33, y: 0.78, action: 'wave', expr: 'sparkle', facing: 1 },
-        diep: { x: 0.43, y: 0.79, action: 'idle', expr: 'sparkle', facing: 1 },
-        mode: 'tree'
-      },
-      {
-        id: 9, title: 'Chơi Cùng Người Tuyết', badge: '⛄ Cảnh 9: Người Tuyết khăn đỏ',
-        speaker: 'Trúc (đeo kính)', mood: 'Ngơ ngác / vui nhộn',
-        text: 'Kìa, bác Người Tuyết đội mũ len và quàng khăn đỏ đứng chào hai đứa kìa. Tui thấy mặt ổng giống tui ghê!',
-        truc: { x: 0.37, y: 0.78, action: 'wave', expr: 'blank', facing: 1 },
-        diep: { x: 0.47, y: 0.79, action: 'idle', expr: 'secretSmile', facing: 1 },
-        mode: 'snowman'
-      },
-      {
-        id: 10, title: 'Cầu Ánh Sáng & Tuyết Rơi', badge: '🌉 Cảnh 10: Cầu ánh sáng đêm tuyết',
-        speaker: 'Người kể chuyện', mood: 'Lấp lánh',
-        text: 'Bước qua cây cầu ánh sáng, tuyết rơi dày hơn một chút nhưng không hề lạnh vì có hai bàn tay đang đan vào nhau.',
-        truc: { x: 0.43, y: 0.78, action: 'walk', expr: 'happy', facing: 1 },
-        diep: { x: 0.53, y: 0.79, action: 'walk', expr: 'happy', facing: 1 },
-        mode: 'bridge'
-      },
-      {
-        id: 11, title: 'Bầu Trời Đầy Sao', badge: '🌠 Cảnh 11: Nhấn vào các ngôi sao',
-        speaker: 'Diệp', mood: 'Xúc động',
-        text: 'Bầu trời đêm đẹp quá... Bà thử nhấn vào các ngôi sao đi, mỗi ngôi sao đều giấu một điều ước và pháo hoa mini.',
-        truc: { x: 0.42, y: 0.78, action: 'lookUp', expr: 'sparkle', facing: 1 },
-        diep: { x: 0.52, y: 0.79, action: 'lookUp', expr: 'touched', facing: 1 },
-        mode: 'stars'
-      },
-      {
-        id: 12, title: 'Toàn Cảnh Thành Phố Đêm', badge: '🏙️ Cảnh 12: Nắm tay ngắm thành phố',
-        speaker: 'Người kể chuyện', mood: 'Xúc động',
-        text: 'Khoảnh khắc hai đứa nắm tay nhau ngắm toàn cảnh thành phố đêm lung linh — bình yên đến lạ.',
-        truc: { x: 0.45, y: 0.78, action: 'walk', expr: 'touched', facing: 1 },
-        diep: { x: 0.55, y: 0.79, action: 'walk', expr: 'secretSmile', facing: 1 },
-        mode: 'cityscape'
-      },
-      {
-        id: 13, title: 'Hộp Quà Cuối Đường', badge: '🎁 Cảnh 13: Mở quà Giáng sinh',
-        speaker: 'Trúc (đeo kính)', mood: 'Hồi hộp',
-        text: 'Tới cuối đường rồi nè! Có hộp quà Giáng sinh cho bà đó — nhấn vào hộp quà để mở lời chúc ý nghĩa nhất nha!',
-        truc: { x: 0.38, y: 0.78, action: 'wave', expr: 'excited', facing: 1 },
-        diep: { x: 0.50, y: 0.79, action: 'idle', expr: 'sparkle', facing: 1 },
-        mode: 'gift'
-      },
-      {
-        id: 14, title: 'Bức Thư Thú Nhận Của Trúc', badge: '💌 Cảnh 14: Thư chân thành & Hộp tin nhắn',
-        speaker: 'Trúc (đeo kính)', mood: 'Xúc động',
-        text: 'Tui ngáo, ngố, khùng khùng, không chững chạc... nhưng tui quen rùi, chưa chững chạc được bà thông cảm nha. Có gì khó chịu bà cứ nói với tui nha!',
-        truc: { x: 0.41, y: 0.78, action: 'idle', expr: 'touched', facing: 1 },
-        diep: { x: 0.55, y: 0.79, action: 'blush', expr: 'touched', facing: 1 },
-        mode: 'letter'
-      }
-    ];
-
-    const STAR_WISHES = [
-      'Chúc Diệp luôn ngủ ngon và thức dậy với nụ cười tươi nhất!',
-      'Ngôi sao này giữ hộ bà một mùa đông không bao giờ cô đơn.',
-      'Dù Trúc hơi ngáo nhưng lúc nào cũng sẵn sàng nghe bà than thở.',
-      'Chúc mọi dự định của Đào Thị Ngọc Diệp đều lấp lánh như pháo hoa!',
-      'Bà nhăn mặt kêu “Ngáo!” vẫn là đặc sản dễ thương nhất.'
-    ];
-
-    // =========================================================================
-    // 3. App State & Persistence
-    // =========================================================================
-    const STORAGE_KEY_MSG = 'xmas_diep_truc_messages_v1';
-    const STORAGE_KEY_STATE = 'xmas_diep_truc_state_v1';
-
-    const state = {
-      sceneIndex: 0,
-      sky: 'night', // 'night' | 'sunset' | 'day'
-      holdHands: true,
-      zoomCity: false,
-      giftOpened: false,
-      started: false,
-      treeBoost: 0,
-      houseWarmth: 0,
-      snowmanCheer: 0,
-      messages: []
-    };
-
-    function showToast(msg, tone = 'pink') {
-      const box = document.getElementById('toastBox');
-      const el = document.createElement('div');
-      const colors = tone === 'gold'
-        ? 'bg-amber-950/90 border-amber-300/50 text-amber-100'
-        : 'bg-slate-950/90 border-pink-300/50 text-pink-100';
-      el.className = `px-4 py-2.5 rounded-2xl border backdrop-blur-md text-xs sm:text-sm font-medium shadow-xl ${colors}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => el.remove(), 320);
-      }, 2400);
-    }
-
-    function showObjectBubble(text) {
-      const bubble = document.getElementById('objectBubble');
-      bubble.textContent = text;
-      bubble.classList.remove('hidden');
-      clearTimeout(showObjectBubble._t);
-      showObjectBubble._t = setTimeout(() => bubble.classList.add('hidden'), 3200);
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify({
-          sceneIndex: state.sceneIndex,
-          sky: state.sky,
-          holdHands: state.holdHands,
-          giftOpened: state.giftOpened,
-          started: state.started
+      function initParticles() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        state.snowflakes = Array.from({ length: 110 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.4 + Math.random() * 3.1,
+          vy: 0.7 + Math.random() * 1.6,
+          drift: (Math.random() - 0.5) * 0.8,
+          phase: Math.random() * Math.PI * 2
         }));
-      } catch (_) {}
-    }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_STATE);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          Object.assign(state, parsed);
-        }
-      } catch (_) {}
-      try {
-        const rawMsg = localStorage.getItem(STORAGE_KEY_MSG);
-        if (rawMsg) {
-          state.messages = JSON.parse(rawMsg);
-        } else {
-          state.messages = [
-            {
-              id: Date.now() - 10000,
-              author: 'Đào Thị Ngọc Diệp',
-              tag: '😤 Nhắc nhở nhẹ',
-              text: 'Bà Trúc ngáo bớt chạy lon ton đi nha, nhưng mà cảm ơn bó hoa mùa đông dễ thương.',
-              time: 'Đêm Giáng sinh'
-            }
-          ];
-          saveMessages();
-        }
-      } catch (_) { state.messages = []; }
-    }
+        state.sparkles = Array.from({ length: 28 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * (h * 0.65),
+          phase: Math.random() * Math.PI * 2,
+          size: 1.5 + Math.random() * 2.5
+        }));
 
-    function saveMessages() {
-      try { localStorage.setItem(STORAGE_KEY_MSG, JSON.stringify(state.messages)); } catch (_) {}
-    }
-
-    function renderMessages() {
-      const list = document.getElementById('messageList');
-      if (!state.messages.length) {
-        list.innerHTML = `<div class="text-xs text-slate-400 text-center py-6 rounded-2xl border border-dashed border-white/15">Chưa có tin nhắn nào. Diệp viết vài dòng gửi Trúc ở trên nha!</div>`;
-        return;
-      }
-      list.innerHTML = state.messages.map(m => `
-        <div class="rounded-2xl p-3 bg-white/5 border border-white/10 space-y-1">
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-bold text-pink-200">${escapeHtml(m.author)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200">${escapeHtml(m.tag)}</span>
-            </div>
-            <div class="flex items-center gap-2 text-slate-400">
-              <span>${escapeHtml(m.time)}</span>
-              <button data-del="${m.id}" class="text-rose-300 hover:text-rose-100 font-bold" title="Xóa">✕</button>
-            </div>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${escapeHtml(m.text)}</p>
-        </div>
-      `).join('');
-
-      list.querySelectorAll('[data-del]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = Number(btn.getAttribute('data-del'));
-          state.messages = state.messages.filter(x => x.id !== id);
-          saveMessages();
-          renderMessages();
-          showToast('Đã xóa tin nhắn.');
-        });
-      });
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    // =========================================================================
-    // 4. Canvas Interactive Stage & Articulated Characters (Trúc & Diệp)
-    // =========================================================================
-    const canvas = document.getElementById('stageCanvas');
-    const ctx = canvas.getContext('2d');
-
-    const particles = {
-      snow: [],
-      stars: [],
-      shootingStars: [],
-      butterflies: [],
-      hearts: [],
-      fireworks: [],
-      bokeh: []
-    };
-
-    const hitboxes = {
-      tree: null,
-      house: null,
-      snowman: null,
-      gift: null,
-      stars: []
-    };
-
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initEnvironment(rect.width, rect.height);
-    }
-
-    function initEnvironment(w, h) {
-      particles.snow = Array.from({ length: 110 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 1 + Math.random() * 2.8,
-        vy: 0.55 + Math.random() * 1.35,
-        vx: -0.35 + Math.random() * 0.7,
-        layer: Math.random()
-      }));
-      particles.stars = Array.from({ length: 58 }, (_, i) => ({
-        x: Math.random() * w,
-        y: Math.random() * (h * 0.52),
-        r: 1.2 + Math.random() * 2.4,
-        phase: Math.random() * Math.PI * 2,
-        wish: STAR_WISHES[i % STAR_WISHES.length]
-      }));
-      particles.bokeh = Array.from({ length: 24 }, () => ({
-        x: Math.random() * w,
-        y: h * 0.25 + Math.random() * h * 0.65,
-        r: 8 + Math.random() * 22,
-        color: ['#ff9ec4', '#ffd166', '#7dd3fc', '#c4b5fd'][Math.floor(Math.random() * 4)],
-        phase: Math.random() * Math.PI * 2
-      }));
-      particles.butterflies = Array.from({ length: 5 }, (_, i) => ({
-        x: w * (0.35 + i * 0.1),
-        y: h * (0.45 + (i % 2) * 0.12),
-        phase: i * 1.4,
-        color: i % 2 === 0 ? '#ff9ec4' : '#fde68a'
-      }));
-    }
-
-    function spawnHearts(x, y, count = 8) {
-      for (let i = 0; i < count; i++) {
-        particles.hearts.push({
-          x: x + (Math.random() - 0.5) * 40,
-          y: y + (Math.random() - 0.5) * 20,
-          vy: -0.9 - Math.random() * 1.5,
-          vx: (Math.random() - 0.5) * 1.2,
-          size: 8 + Math.random() * 10,
-          alpha: 1
-        });
-      }
-    }
-
-    function spawnFirework(x, y, palette = ['#ffd166', '#ff7eb3', '#7dd3fc', '#fff']) {
-      for (let i = 0; i < 28; i++) {
-        const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.15;
-        const spd = 1.4 + Math.random() * 3.4;
-        particles.fireworks.push({
-          x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          alpha: 1,
-          color: palette[i % palette.length],
-          r: 2 + Math.random() * 2.2
-        });
-      }
-    }
-
-    function drawSky(w, h, t) {
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      if (state.sky === 'night') {
-        grad.addColorStop(0, '#040717');
-        grad.addColorStop(0.55, '#111d4a');
-        grad.addColorStop(1, '#221b47');
-      } else if (state.sky === 'sunset') {
-        grad.addColorStop(0, '#2d1b4e');
-        grad.addColorStop(0.45, '#b44c6c');
-        grad.addColorStop(0.85, '#f6a868');
-        grad.addColorStop(1, '#3b2448');
-      } else {
-        grad.addColorStop(0, '#38bdf8');
-        grad.addColorStop(0.65, '#bae6fd');
-        grad.addColorStop(1, '#f1f5f9');
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Bokeh lights
-      particles.bokeh.forEach(b => {
-        const pulse = 0.08 + 0.07 * Math.sin(t * 0.0015 + b.phase);
-        ctx.save();
-        ctx.globalAlpha = state.sky === 'day' ? pulse * 0.35 : pulse;
-        ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // Stars
-      hitboxes.stars = [];
-      const starAlphaBase = state.sky === 'day' ? 0.15 : 0.9;
-      particles.stars.forEach(s => {
-        const tw = 0.45 + 0.55 * Math.sin(t * 0.004 + s.phase);
-        ctx.save();
-        ctx.globalAlpha = starAlphaBase * tw;
-        ctx.fillStyle = '#fffbeb';
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-        hitboxes.stars.push({ x: s.x, y: s.y, r: 14, wish: s.wish });
-      });
-
-      // Moon / Sun
-      if (state.sky === 'night') {
-        ctx.save();
-        ctx.fillStyle = '#fef3c7';
-        ctx.shadowColor = '#fde68a';
-        ctx.shadowBlur = 28;
-        ctx.beginPath();
-        ctx.arc(w * 0.84, h * 0.17, Math.min(w, h) * 0.048, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      } else {
-        ctx.save();
-        ctx.fillStyle = state.sky === 'sunset' ? '#fb923c' : '#fde047';
-        ctx.shadowColor = '#facc15';
-        ctx.shadowBlur = 34;
-        ctx.beginPath();
-        ctx.arc(w * 0.82, state.sky === 'sunset' ? h * 0.36 : h * 0.18, Math.min(w, h) * 0.055, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        state.butterflies = Array.from({ length: 3 }, (_, i) => ({
+          x: w * (0.25 + i * 0.18),
+          y: h * 0.45,
+          phase: i * 1.9,
+          wing: 0
+        }));
       }
 
-      // Shooting stars
-      if (Math.random() < 0.006 && state.sky !== 'day') {
-        particles.shootingStars.push({
-          x: Math.random() * w * 0.75,
-          y: Math.random() * h * 0.25,
-          vx: 7 + Math.random() * 4,
-          vy: 2.5 + Math.random() * 2,
+      function spawnShootingStar() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        state.shootingStars.push({
+          x: w * (0.2 + Math.random() * 0.65),
+          y: h * (0.08 + Math.random() * 0.22),
+          vx: -(5 + Math.random() * 4),
+          vy: 2.6 + Math.random() * 2.2,
           life: 1
         });
       }
-      for (let i = particles.shootingStars.length - 1; i >= 0; i--) {
-        const st = particles.shootingStars[i];
-        ctx.save();
-        ctx.strokeStyle = `rgba(255, 245, 200, ${st.life})`;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(st.x, st.y);
-        ctx.lineTo(st.x - st.vx * 6, st.y - st.vy * 6);
-        ctx.stroke();
-        ctx.restore();
-        st.x += st.vx; st.y += st.vy; st.life -= 0.025;
-        if (st.life <= 0) particles.shootingStars.splice(i, 1);
+
+      // =========================================================
+      // 6. WISH TOASTS & STORAGE
+      // =========================================================
+      function showWishToast(text) {
+        const el = document.createElement('div');
+        el.className = 'wish-toast glass-panel rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium text-amber-100 border-amber-300/40 text-center';
+        el.textContent = text;
+        ui.wishContainer.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
       }
-    }
 
-    function drawCityAndGround(w, h, t, scene) {
-      const groundY = h * 0.82;
-      const zoomScale = state.zoomCity ? 1.12 : 1;
+      function nextWish(key) {
+        const list = OBJECT_WISHES[key] || ['✨ Chúc Diệp Giáng sinh an lành!'];
+        const i = state.wishIdx[key] || 0;
+        state.wishIdx[key] = i + 1;
+        showWishToast(list[i % list.length]);
+      }
 
-      // Distant skyline
-      const bCount = 12;
-      const bw = w / bCount;
-      for (let i = 0; i < bCount; i++) {
-        const bh = (0.18 + ((i * 37) % 19) * 0.014) * h * zoomScale;
-        const bx = i * bw;
-        const by = groundY - bh;
-        ctx.fillStyle = state.sky === 'day' ? '#64748b' : '#0f1733';
-        ctx.fillRect(bx + 2, by, bw - 4, bh + 10);
+      function loadMessages() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          state.messages = raw ? JSON.parse(raw) : [];
+        } catch {
+          state.messages = [];
+        }
+        renderMessages();
+      }
 
-        // Glowing windows
-        if (state.sky !== 'day') {
-          for (let wy = by + 10; wy < groundY - 14; wy += 16) {
-            for (let wx = bx + 8; wx < bx + bw - 10; wx += 13) {
-              if (((i * 7 + Math.floor(wy)) % 3) !== 0) {
-                ctx.fillStyle = ((i + Math.floor(wx)) % 5 === 0) ? '#ff9ec4' : '#fde68a';
-                ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 0.002 + wx);
-                ctx.fillRect(wx, wy, 6, 8);
+      function saveMessages() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.messages));
+        } catch {
+          showWishToast('Không lưu được vào bộ nhớ trình duyệt.');
+        }
+        renderMessages();
+      }
+
+      function renderMessages() {
+        ui.msgBadge.textContent = String(state.messages.length);
+        if (!state.messages.length) {
+          ui.messageList.innerHTML = '<div class="text-xs sm:text-sm opacity-70 text-center py-4">Chưa có tin nhắn nào được lưu. Viết vài dòng gửi Trúc đi bà!</div>';
+          return;
+        }
+        ui.messageList.innerHTML = state.messages
+          .slice()
+          .reverse()
+          .map((m) => `
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+              <div class="text-[11px] text-amber-200 mb-1">${escapeHtml(m.time)}</div>
+              <div class="text-sm whitespace-pre-line">${escapeHtml(m.text)}</div>
+            </div>
+          `)
+          .join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================================
+      // 7. DRAWING HELPERS (5-POINT STAR, TREE, HOUSE, SNOWMAN, GIFT)
+      // =========================================================
+      function drawFivePointStar(cx, cy, outerR, innerR, color = '#ffd859', glow = true) {
+        ctx.save();
+        if (glow) {
+          ctx.shadowColor = '#ffe58f';
+          ctx.shadowBlur = 24;
+        }
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const angle = (i * Math.PI) / 5 - Math.PI / 2;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBackground(w, h, groundY) {
+        const grad = ctx.createLinearGradient(0, 0, 0, groundY);
+        if (state.isNight) {
+          grad.addColorStop(0, '#060b21');
+          grad.addColorStop(0.55, '#12224c');
+          grad.addColorStop(1, '#223669');
+        } else {
+          grad.addColorStop(0, '#7cc6fe');
+          grad.addColorStop(0.65, '#cbe9ff');
+          grad.addColorStop(1, '#eef8ff');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, groundY);
+
+        // Stars in night mode (clickable)
+        if (state.isNight) {
+          state.sparkles.forEach((s) => {
+            const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(state.time * 2.5 + s.phase));
+            ctx.fillStyle = `rgba(255, 245, 200, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          drawFivePointStar(w * 0.84, h * 0.14, 18, 8, '#fff0a8', true);
+          state.hitboxes.star = { x: w * 0.84 - 28, y: h * 0.14 - 28, w: 56, h: 56 };
+        } else {
+          // Sun
+          ctx.save();
+          ctx.fillStyle = '#ffe07d';
+          ctx.shadowColor = '#ffd04d';
+          ctx.shadowBlur = 32;
+          ctx.beginPath();
+          ctx.arc(w * 0.84, h * 0.15, 34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          delete state.hitboxes.star;
+        }
+
+        // Distant city silhouettes
+        const bCount = Math.max(7, Math.floor(w / 110));
+        const bw = w / bCount;
+        for (let i = 0; i < bCount; i++) {
+          const bh = 70 + ((i * 47) % 120);
+          const bx = i * bw;
+          const by = groundY - bh;
+          ctx.fillStyle = state.isNight ? '#0e1938' : '#9ec2df';
+          ctx.fillRect(bx + 2, by, bw - 4, bh);
+
+          if (state.isNight) {
+            ctx.fillStyle = 'rgba(255, 217, 122, 0.55)';
+            for (let wy = by + 12; wy < groundY - 18; wy += 22) {
+              for (let wx = bx + 12; wx < bx + bw - 16; wx += 20) {
+                if ((i + Math.floor(wx)) % 3 !== 0) {
+                  ctx.fillRect(wx, wy, 8, 10);
+                }
               }
             }
           }
-          ctx.globalAlpha = 1;
         }
+
+        // Snow ground
+        const snowGrad = ctx.createLinearGradient(0, groundY, 0, h);
+        snowGrad.addColorStop(0, state.isNight ? '#dce8f8' : '#ffffff');
+        snowGrad.addColorStop(1, state.isNight ? '#9db4d6' : '#d8e8f5');
+        ctx.fillStyle = snowGrad;
+        ctx.fillRect(0, groundY, w, h - groundY);
       }
 
-      // Warm Christmas House (left-mid)
-      const hx = w * 0.12, hy = groundY - h * 0.21;
-      const hw = Math.min(130, w * 0.14), hh = h * 0.21;
-      hitboxes.house = { x: hx, y: hy - 35, w: hw, h: hh + 35 };
-      ctx.fillStyle = '#3b1d2a';
-      ctx.fillRect(hx, hy, hw, hh);
-      // Roof
-      ctx.fillStyle = '#991b1b';
-      ctx.beginPath();
-      ctx.moveTo(hx - 14, hy);
-      ctx.lineTo(hx + hw / 2, hy - 44);
-      ctx.lineTo(hx + hw + 14, hy);
-      ctx.closePath();
-      ctx.fill();
-      // Warm windows
-      const winGlow = 0.8 + 0.2 * Math.sin(t * 0.004) + state.houseWarmth * 0.15;
-      ctx.fillStyle = `rgba(255, 214, 102, ${Math.min(1, winGlow)})`;
-      ctx.fillRect(hx + 18, hy + 24, 26, 28);
-      ctx.fillRect(hx + hw - 44, hy + 24, 26, 28);
-
-      // Light Bridge accent in scene 10 & 12
-      if (scene.mode === 'bridge' || scene.mode === 'cityscape') {
+      function drawHouse(x, y) {
         ctx.save();
-        ctx.strokeStyle = '#ffd166';
-        ctx.lineWidth = 3;
-        ctx.shadowColor = '#ff7eb3';
-        ctx.shadowBlur = 14;
+        // Walls
+        ctx.fillStyle = '#8b4a4a';
+        ctx.fillRect(x - 56, y - 78, 112, 78);
+        // Roof
+        ctx.fillStyle = '#eef6ff';
         ctx.beginPath();
-        ctx.moveTo(0, groundY - 6);
-        ctx.quadraticCurveTo(w * 0.5, groundY - 26, w, groundY - 6);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Giant Christmas Tree (right-mid)
-      const tx = w * 0.77, ty = groundY;
-      hitboxes.tree = { x: tx - 65, y: ty - 185, w: 130, h: 190 };
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(tx - 12, ty - 26, 24, 28);
-      const tiers = [
-        { y: ty - 22, r: 62, c: '#0f5132' },
-        { y: ty - 66, r: 48, c: '#146c43' },
-        { y: ty - 108, r: 34, c: '#198754' },
-        { y: ty - 144, r: 21, c: '#20a065' }
-      ];
-      tiers.forEach(tr => {
-        ctx.fillStyle = tr.c;
-        ctx.beginPath();
-        ctx.moveTo(tx - tr.r, tr.y);
-        ctx.lineTo(tx, tr.y - 54);
-        ctx.lineTo(tx + tr.r, tr.y);
+        ctx.moveTo(x - 70, y - 74);
+        ctx.lineTo(x, y - 128);
+        ctx.lineTo(x + 70, y - 74);
         ctx.closePath();
         ctx.fill();
-      });
-      // Tree lights
-      const bulbColors = ['#ff7eb3', '#ffd166', '#7dd3fc', '#fff'];
-      for (let i = 0; i < 22 + state.treeBoost * 6; i++) {
-        const ang = i * 1.1;
-        const dist = (i / 26) * 120;
-        const bx = tx + Math.cos(ang) * (dist * 0.42);
-        const by = ty - 34 - dist;
-        ctx.fillStyle = bulbColors[i % bulbColors.length];
-        ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 0.006 + i);
-        ctx.beginPath();
-        ctx.arc(bx, by, 3.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      // Top Star
-      ctx.save();
-      ctx.fillStyle = '#fde047';
-      ctx.shadowColor = '#facc15';
-      ctx.shadowBlur = 22;
-      ctx.beginPath();
-      ctx.arc(tx, ty - 166, 10 + Math.sin(t * 0.008) * 1.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Snowman (near right)
-      const sx = w * 0.65, sy = groundY - 8;
-      hitboxes.snowman = { x: sx - 32, y: sy - 86, w: 64, h: 92 };
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath();
-      ctx.arc(sx, sy - 20, 24, 0, Math.PI * 2);
-      ctx.arc(sx, sy - 54, 17, 0, Math.PI * 2);
-      ctx.fill();
-      // Red scarf & beanie
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(sx - 15, sy - 40, 30, 7);
-      ctx.beginPath();
-      ctx.moveTo(sx - 15, sy - 66);
-      ctx.lineTo(sx + 15, sy - 66);
-      ctx.lineTo(sx + 2, sy - 88);
-      ctx.closePath();
-      ctx.fill();
-
-      // Gift Box in Scene 13+
-      if (scene.id >= 13) {
-        const gx = w * 0.72, gy = groundY - 46;
-        hitboxes.gift = { x: gx - 28, y: gy - 12, w: 56, h: 58 };
-        ctx.save();
-        ctx.fillStyle = state.giftOpened ? '#f59e0b' : '#ec4899';
-        ctx.shadowColor = '#ffd166';
-        ctx.shadowBlur = 20;
-        ctx.fillRect(gx - 24, gy, 48, 42);
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(gx - 5, gy, 10, 42);
-        ctx.fillRect(gx - 24, gy + 16, 48, 8);
+        // Warm window
+        const glow = 0.75 + 0.25 * Math.sin(state.time * 3);
+        ctx.fillStyle = `rgba(255, 218, 110, ${glow})`;
+        ctx.fillRect(x - 36, y - 54, 28, 26);
+        ctx.fillRect(x + 10, y - 54, 28, 26);
+        // Door
+        ctx.fillStyle = '#4e2a24';
+        ctx.fillRect(x - 10, y - 42, 20, 42);
         ctx.restore();
-      } else {
-        hitboxes.gift = null;
+        state.hitboxes.house = { x: x - 70, y: y - 128, w: 140, h: 128 };
       }
 
-      // Snow ground
-      const gGrad = ctx.createLinearGradient(0, groundY, 0, h);
-      gGrad.addColorStop(0, state.sky === 'day' ? '#ffffff' : '#dce7ff');
-      gGrad.addColorStop(1, state.sky === 'day' ? '#cbd5e1' : '#58699c');
-      ctx.fillStyle = gGrad;
-      ctx.fillRect(0, groundY, w, h - groundY);
-    }
-
-    // Articulated Character Renderer (synchronized arms, legs, hair, glasses, expressions)
-    function drawCharacter(opts) {
-      const {
-        x, y, scale = 1, isTruc = true, action = 'idle', expr = 'happy',
-        facing = 1, t = 0, hasFlower = false
-      } = opts;
-
-      const isMoving = action === 'walk' || action === 'run';
-      const speed = action === 'run' ? 0.015 : 0.008;
-      const stride = isMoving ? Math.sin(t * speed) : 0;
-      const bob = isMoving ? Math.abs(Math.cos(t * speed)) * (action === 'run' ? 9 : 4.5) : Math.sin(t * 0.003) * 2;
-
-      ctx.save();
-      ctx.translate(x, y - bob);
-      ctx.scale(facing * scale, scale);
-
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.28)';
-      ctx.beginPath();
-      ctx.ellipse(0, 4, 24, 6, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Back Leg
-      ctx.save();
-      ctx.translate(-7, -36);
-      ctx.rotate(-stride * 0.55);
-      ctx.strokeStyle = isTruc ? '#334155' : '#475569';
-      ctx.lineWidth = 9;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 34); ctx.stroke();
-      ctx.restore();
-
-      // Front Leg
-      ctx.save();
-      ctx.translate(7, -36);
-      ctx.rotate(stride * 0.55);
-      ctx.strokeStyle = isTruc ? '#1e293b' : '#334155';
-      ctx.lineWidth = 9;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 34); ctx.stroke();
-      ctx.restore();
-
-      // Back Arm
-      ctx.save();
-      ctx.translate(-14, -76);
-      ctx.rotate(stride * 0.5);
-      ctx.strokeStyle = isTruc ? '#ff9ec4' : '#e11d48';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-4, 26); ctx.stroke();
-      ctx.restore();
-
-      // Torso / Coat
-      ctx.fillStyle = isTruc ? '#ff85b3' : '#f43f5e';
-      ctx.beginPath();
-      ctx.roundRect(-17, -82, 34, 49, 14);
-      ctx.fill();
-
-      // White fur trim & pastel scarf
-      ctx.fillStyle = '#fff1f2';
-      ctx.fillRect(-15, -39, 30, 6);
-      ctx.fillStyle = isTruc ? '#ffd6e7' : '#fef08a';
-      ctx.beginPath();
-      ctx.roundRect(-18, -86, 36, 12, 6);
-      ctx.fill();
-
-      // Front Arm (offer flower / wave / hold hands)
-      ctx.save();
-      ctx.translate(14, -76);
-      let armAngle = -stride * 0.5;
-      if (action === 'offer') armAngle = -0.95;
-      if (action === 'wave') armAngle = -1.35 + Math.sin(t * 0.014) * 0.35;
-      if (action === 'lookUp') armAngle = -1.5;
-      ctx.rotate(armAngle);
-      ctx.strokeStyle = isTruc ? '#ff70a6' : '#e11d48';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(6, 26); ctx.stroke();
-
-      if (hasFlower) {
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.arc(10, 28, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ff9ec4';
-        for (let k = 0; k < 5; k++) {
-          const a = (Math.PI * 2 * k) / 5;
-          ctx.beginPath(); ctx.arc(10 + Math.cos(a) * 6, 28 + Math.sin(a) * 6, 3.8, 0, Math.PI * 2); ctx.fill();
-        }
-      }
-      ctx.restore();
-
-      // Hair back (Truc: loose black hair; Diep: long tied ponytail)
-      ctx.fillStyle = '#0f172a';
-      if (isTruc) {
+      function drawSnowman(x, y) {
+        ctx.save();
+        ctx.fillStyle = '#f8fbff';
         ctx.beginPath();
-        ctx.roundRect(-25, -118, 50, 44, 20);
+        ctx.arc(x, y - 22, 24, 0, Math.PI * 2);
+        ctx.arc(x, y - 56, 17, 0, Math.PI * 2);
         ctx.fill();
-      } else {
+        // Hat
+        ctx.fillStyle = '#d9485f';
+        ctx.fillRect(x - 18, y - 75, 36, 5);
+        ctx.fillRect(x - 11, y - 96, 22, 22);
+        // Scarf
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(x - 15, y - 42, 30, 6);
+        // Eyes & nose
+        ctx.fillStyle = '#1e293b';
         ctx.beginPath();
-        ctx.ellipse(-20, -104, 10, 26, 0.25, 0, Math.PI * 2);
+        ctx.arc(x - 6, y - 60, 2, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 60, 2, 0, Math.PI * 2);
         ctx.fill();
-      }
-
-      // Head (Truc slightly rounder; Diep fair & cute)
-      ctx.fillStyle = isTruc ? '#ffe4d6' : '#fff5f2';
-      ctx.beginPath();
-      ctx.ellipse(0, -104, isTruc ? 22 : 19.5, isTruc ? 20 : 19, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Bangs
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(0, -108, isTruc ? 21 : 19, Math.PI, Math.PI * 2);
-      ctx.fill();
-      if (!isTruc) {
-        // Cute hair tie
-        ctx.fillStyle = '#ff9ec4';
-        ctx.beginPath(); ctx.arc(-15, -119, 4.5, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Blush
-      ctx.fillStyle = expr === 'annoyed' ? 'rgba(244, 63, 94, 0.35)' : 'rgba(255, 133, 179, 0.45)';
-      ctx.beginPath();
-      ctx.ellipse(-10, -98, 5, 3, 0, 0, Math.PI * 2);
-      ctx.ellipse(10, -98, 5, 3, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Eyes & Expressions
-      const eyeY = action === 'lookUp' ? -107 : -103;
-      ctx.strokeStyle = '#0f172a';
-      ctx.fillStyle = '#0f172a';
-      ctx.lineWidth = 2.2;
-
-      if (expr === 'secretSmile' || expr === 'touched') {
+        ctx.fillStyle = '#f97316';
         ctx.beginPath();
-        ctx.arc(-7, eyeY, 4, Math.PI, 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(7, eyeY, 4, Math.PI, 0);
-        ctx.stroke();
-      } else if (expr === 'annoyed') {
-        ctx.beginPath();
-        ctx.moveTo(-11, eyeY - 4); ctx.lineTo(-3, eyeY);
-        ctx.moveTo(11, eyeY - 4); ctx.lineTo(3, eyeY);
-        ctx.stroke();
-        ctx.beginPath(); ctx.arc(-7, eyeY + 1, 2.5, 0, Math.PI * 2); ctx.arc(7, eyeY + 1, 2.5, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.arc(-7, eyeY, 3, 0, Math.PI * 2); ctx.arc(7, eyeY, 3, 0, Math.PI * 2); ctx.fill();
-        if (expr === 'sparkle' || expr === 'excited') {
-          ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.arc(-8, eyeY - 1.2, 1.2, 0, Math.PI * 2); ctx.arc(6, eyeY - 1.2, 1.2, 0, Math.PI * 2); ctx.fill();
-        }
+        ctx.moveTo(x, y - 56);
+        ctx.lineTo(x + 12, y - 53);
+        ctx.lineTo(x, y - 50);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        state.hitboxes.snowman = { x: x - 30, y: y - 96, w: 60, h: 96 };
       }
 
-      // Glasses for Truc
-      if (isTruc) {
-        ctx.strokeStyle = '#f8fafc';
-        ctx.lineWidth = 1.8;
-        ctx.strokeRect(-14, -109, 11, 9);
-        ctx.strokeRect(3, -109, 11, 9);
-        ctx.beginPath(); ctx.moveTo(-3, -105); ctx.lineTo(3, -105); ctx.stroke();
-      }
-
-      // Mouth
-      ctx.strokeStyle = '#9f1239';
-      ctx.lineWidth = 2;
-      if (expr === 'annoyed') {
-        // Pouty cheeks
-        ctx.fillStyle = '#ffe4d6';
-        ctx.beginPath(); ctx.arc(-11, -95, 5.5, 0, Math.PI * 2); ctx.arc(11, -95, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(0, -93, 3.2, 0, Math.PI); ctx.stroke();
-      } else if (expr === 'blank') {
-        ctx.beginPath(); ctx.arc(0, -94, 2.6, 0, Math.PI * 2); ctx.stroke();
-      } else {
-        ctx.beginPath(); ctx.arc(0, -96, 5.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-      }
-
-      ctx.restore();
-    }
-
-    function renderLoop(t) {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const w = rect.width || 800;
-      const h = rect.height || 450;
-      const scene = SCENES[state.sceneIndex] || SCENES[0];
-
-      drawSky(w, h, t);
-      drawCityAndGround(w, h, t, scene);
-
-      // Butterflies
-      if (scene.mode === 'butterflies' || scene.id <= 4) {
-        particles.butterflies.forEach(bf => {
-          const bx = bf.x + Math.sin(t * 0.002 + bf.phase) * 55;
-          const by = bf.y + Math.cos(t * 0.003 + bf.phase) * 24;
-          const wing = Math.abs(Math.sin(t * 0.015 + bf.phase)) * 9 + 2;
-          ctx.save();
-          ctx.fillStyle = bf.color;
-          ctx.shadowColor = bf.color;
-          ctx.shadowBlur = 12;
+      function drawTree(x, y) {
+        ctx.save();
+        // Trunk
+        ctx.fillStyle = '#5c3a21';
+        ctx.fillRect(x - 13, y - 24, 26, 24);
+        // Tiers
+        const tiers = [
+          { w: 76, h: 62, base: y - 24 },
+          { w: 58, h: 54, base: y - 60 },
+          { w: 38, h: 46, base: y - 92 }
+        ];
+        tiers.forEach((t) => {
+          ctx.fillStyle = '#176b4c';
           ctx.beginPath();
-          ctx.ellipse(bx - wing * 0.5, by, wing, 5, -0.3, 0, Math.PI * 2);
-          ctx.ellipse(bx + wing * 0.5, by, wing, 5, 0.3, 0, Math.PI * 2);
+          ctx.moveTo(x - t.w, t.base);
+          ctx.lineTo(x, t.base - t.h);
+          ctx.lineTo(x + t.w, t.base);
+          ctx.closePath();
           ctx.fill();
+        });
+        // Ornaments
+        const colors = ['#ff6b8b', '#ffd166', '#67e8f9', '#fbcfe8'];
+        for (let i = 0; i < 12; i++) {
+          const ox = x + Math.sin(i * 2.1) * (16 + (i % 3) * 14);
+          const oy = y - 34 - (i * 7.2);
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Bright 5-point star on top
+        drawFivePointStar(x, y - 144, 19, 8.5, '#ffe066', true);
+        ctx.restore();
+        state.hitboxes.tree = { x: x - 76, y: y - 165, w: 152, h: 165 };
+      }
+
+      function drawGift(x, y, pulse = true) {
+        const s = pulse ? 1 + 0.05 * Math.sin(state.time * 5) : 1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.shadowColor = '#ffd166';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#e63963';
+        ctx.fillRect(-24, -40, 48, 40);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(-5, -40, 10, 40);
+        ctx.fillRect(-24, -24, 48, 8);
+        // Bow
+        ctx.beginPath();
+        ctx.ellipse(-9, -44, 9, 5, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(9, -44, 9, 5, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        state.hitboxes.gift = { x: x - 34, y: y - 56, w: 68, h: 64 };
+      }
+
+      // =========================================================
+      // 8. ARTICULATED 2D CHARACTERS (TRÚC & DIỆP)
+      // =========================================================
+      function drawCharacter(opts) {
+        const {
+          x, y, scale = 1, isTruc, expr = 'happy',
+          walkPhase = 0, facing = 1, hasFlower = false, handReach = 0
+        } = opts;
+
+        const swing = Math.sin(walkPhase) * 0.42;
+        const bob = Math.abs(Math.cos(walkPhase)) * 4;
+
+        ctx.save();
+        ctx.translate(x, y - bob);
+        ctx.scale(facing * scale, scale);
+
+        // Shadow
+        ctx.fillStyle = 'rgba(10, 18, 40, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(0, bob, 22, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Back leg
+        ctx.save();
+        ctx.translate(-5, -36);
+        ctx.rotate(-swing);
+        ctx.strokeStyle = '#243454';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 32);
+        ctx.stroke();
+        ctx.restore();
+
+        // Front leg
+        ctx.save();
+        ctx.translate(6, -36);
+        ctx.rotate(swing);
+        ctx.strokeStyle = '#2f4570';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 32);
+        ctx.stroke();
+        ctx.restore();
+
+        // Coat / dress
+        ctx.fillStyle = isTruc ? '#ff8fb8' : '#7cc6fe';
+        ctx.beginPath();
+        ctx.moveTo(-16, -74);
+        ctx.lineTo(16, -74);
+        ctx.lineTo(24, -32);
+        ctx.lineTo(-24, -32);
+        ctx.closePath();
+        ctx.fill();
+
+        // Scarf
+        ctx.fillStyle = isTruc ? '#fff0f6' : '#ffe082';
+        ctx.fillRect(-14, -77, 28, 9);
+
+        // Back arm
+        ctx.save();
+        ctx.translate(-14, -68);
+        ctx.rotate(swing * 0.7 - handReach * 0.4);
+        ctx.strokeStyle = isTruc ? '#ff8fb8' : '#7cc6fe';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 26);
+        ctx.stroke();
+        ctx.restore();
+
+        // Head
+        const headY = -98;
+        ctx.save();
+        ctx.translate(0, headY);
+
+        // Hair back
+        ctx.fillStyle = '#1b2030';
+        if (isTruc) {
+          // Loose black hair, slightly rounder face
+          ctx.beginPath();
+          ctx.ellipse(0, 6, 26, 30, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Long hair + ponytail
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 22, 25, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(-22, 6, 10, 22, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          // Cute bow
+          ctx.fillStyle = '#ff6b8b';
+          ctx.beginPath();
+          ctx.arc(-16, -12, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Face
+        ctx.fillStyle = isTruc ? '#ffe3d6' : '#fff1ea';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, isTruc ? 21 : 19, 19, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bangs
+        ctx.fillStyle = '#1b2030';
+        ctx.beginPath();
+        ctx.arc(0, -4, isTruc ? 21 : 19, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes & expressions
+        ctx.strokeStyle = '#1e293b';
+        ctx.fillStyle = '#1e293b';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+
+        if (expr === 'annoyed_smile') {
+          // Brows furrowed + soft curved smile
+          ctx.beginPath();
+          ctx.moveTo(-12, -7); ctx.lineTo(-4, -3);
+          ctx.moveTo(12, -7); ctx.lineTo(4, -3);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-7, -1, 2.2, 0, Math.PI * 2);
+          ctx.arc(7, -1, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, 7, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(-7, -1, 2.3, 0, Math.PI * 2);
+          ctx.arc(7, -1, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          if (expr === 'surprised') {
+            ctx.arc(0, 8, 3.2, 0, Math.PI * 2);
+          } else if (expr === 'silly') {
+            ctx.arc(2, 7, 6, 0, Math.PI);
+          } else {
+            ctx.arc(0, 6, 5.5, 0.1 * Math.PI, 0.9 * Math.PI);
+          }
+          ctx.stroke();
+        }
+
+        // Blush
+        ctx.fillStyle = 'rgba(255, 122, 162, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(-11, 5, 4.5, 2.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(11, 5, 4.5, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glasses for Trúc
+        if (isTruc) {
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(-14, -6, 11, 9);
+          ctx.strokeRect(3, -6, 11, 9);
+          ctx.beginPath();
+          ctx.moveTo(-3, -2);
+          ctx.lineTo(3, -2);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Front arm (with optional flower)
+        ctx.save();
+        ctx.translate(13, -68);
+        ctx.rotate(-swing * 0.7 - handReach * 0.65);
+        ctx.strokeStyle = isTruc ? '#ff8fb8' : '#7cc6fe';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 26);
+        ctx.stroke();
+
+        if (hasFlower) {
+          ctx.fillStyle = '#ff6b9d';
+          ctx.beginPath();
+          ctx.arc(4, 26, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffe066';
+          ctx.beginPath();
+          ctx.arc(4, 26, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =========================================================
+      // 9. MAIN RENDER LOOP
+      // =========================================================
+      function render() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const groundY = Math.round(h * 0.73);
+        const scene = SCENES[state.sceneIndex];
+        state.time += 0.016;
+        state.hitboxes = {};
+
+        drawBackground(w, h, groundY);
+
+        // Props depending on scene
+        const showHouse = [8, 11, 13, 14].includes(scene.id);
+        const showSnowman = [9, 11, 13, 14].includes(scene.id);
+        const showTree = [1, 6, 7, 11, 12, 13, 14].includes(scene.id);
+
+        if (showHouse) drawHouse(w * 0.17, groundY);
+        if (showTree) drawTree(w * 0.5, groundY);
+        if (showSnowman) drawSnowman(w * 0.81, groundY);
+        if (scene.showGift) drawGift(w * 0.68, groundY);
+
+        // Butterflies (scenes 2, 3, 4)
+        if ([2, 3, 4].includes(scene.id)) {
+          state.butterflies.forEach((b, i) => {
+            const bx = w * (0.28 + i * 0.14) + Math.sin(state.time * 2 + b.phase) * 32;
+            const by = groundY - 125 + Math.cos(state.time * 3 + b.phase) * 18;
+            const wing = 0.4 + 0.6 * Math.abs(Math.sin(state.time * 12 + i));
+            ctx.save();
+            ctx.translate(bx, by);
+            ctx.fillStyle = '#ffe599';
+            ctx.beginPath();
+            ctx.ellipse(-5 * wing, 0, 6 * wing, 4, -0.3, 0, Math.PI * 2);
+            ctx.ellipse(5 * wing, 0, 6 * wing, 4, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+        }
+
+        // Character positions & walk phase
+        let trucX = w * 0.36;
+        let diepX = w * 0.54;
+        let walkPhase = 0;
+        let trucFacing = 1;
+        let diepFacing = -1;
+        let trucFlower = false;
+        let diepFlower = false;
+        let handReach = 0;
+
+        if (scene.mode === 'run') {
+          trucX = w * 0.25 + ((Math.sin(state.time * 1.4) + 1) * 0.5) * (w * 0.32);
+          walkPhase = state.time * 11;
+          diepX = w * 0.72;
+        } else if (scene.mode === 'catch') {
+          trucX = w * 0.34 + Math.sin(state.time * 3) * 18;
+          walkPhase = state.time * 8;
+          handReach = 0.8;
+          diepX = w * 0.7;
+        } else if (scene.mode === 'offer') {
+          trucX = w * 0.46;
+          diepX = w * 0.58;
+          trucFlower = true;
+          handReach = 0.7;
+        } else if (scene.mode === 'tease') {
+          trucX = w * 0.45;
+          diepX = w * 0.58;
+          diepFlower = true;
+          diepFacing = 1;
+        } else if (scene.holdingHands) {
+          const center = scene.showGift ? w * 0.46 : w * 0.5;
+          const sway = Math.sin(state.time * 1.1) * 24;
+          trucX = center - 34 + sway;
+          diepX = center + 26 + sway;
+          walkPhase = state.time * 5.2;
+          trucFacing = 1;
+          diepFacing = 1;
+          handReach = 0.55;
+          if (scene.id >= 6 && scene.id <= 11) diepFlower = true;
+
+          // Holding hands connector
+          ctx.save();
+          ctx.strokeStyle = '#ffe3d6';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(trucX + 12, groundY - 56);
+          ctx.lineTo(diepX - 10, groundY - 56);
+          ctx.stroke();
           ctx.restore();
+        }
+
+        // Trúc (slightly taller: scale 1.04) & Diệp (smaller: scale 0.96)
+        drawCharacter({
+          x: trucX,
+          y: groundY,
+          scale: 1.04,
+          isTruc: true,
+          expr: scene.trucExpr,
+          walkPhase,
+          facing: trucFacing,
+          hasFlower: trucFlower,
+          handReach
+        });
+
+        drawCharacter({
+          x: diepX,
+          y: groundY,
+          scale: 0.96,
+          isTruc: false,
+          expr: scene.diepExpr,
+          walkPhase,
+          facing: diepFacing,
+          hasFlower: diepFlower,
+          handReach
+        });
+
+        // Shooting stars
+        if (scene.id === 10 && Math.random() < 0.03) {
+          spawnShootingStar();
+        }
+        state.shootingStars = state.shootingStars.filter((st) => {
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.022;
+          if (st.life <= 0) return false;
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 244, 194, ${st.life})`;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+          ctx.restore();
+          return true;
+        });
+        state.hitboxes.shootingStar = { x: 0, y: 0, w: w, h: groundY * 0.45 };
+
+        // Snowflakes
+        state.snowflakes.forEach((f) => {
+          f.y += f.vy;
+          f.x += f.drift + Math.sin(state.time * 1.4 + f.phase) * 0.35;
+          if (f.y > h) {
+            f.y = -8;
+            f.x = Math.random() * w;
+          }
+          if (f.x < 0) f.x += w;
+          if (f.x > w) f.x -= w;
+
+          ctx.fillStyle = state.isNight ? 'rgba(255,255,255,0.86)' : 'rgba(255,255,255,0.95)';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(render);
+      }
+
+      // =========================================================
+      // 10. UI SYNC & EVENT HANDLERS
+      // =========================================================
+      function syncThemeClasses() {
+        const panels = document.querySelectorAll('.glass-panel');
+        panels.forEach((p) => p.classList.toggle('day-mode', !state.isNight));
+        ui.skyIcon.textContent = state.isNight ? '🌙' : '☀️';
+        ui.skyLabel.textContent = state.isNight ? 'Đêm' : 'Sáng';
+      }
+
+      function goToScene(index) {
+        state.sceneIndex = Math.max(0, Math.min(SCENES.length - 1, index));
+        const s = SCENES[state.sceneIndex];
+        ui.sceneCounter.textContent = `Cảnh ${s.id} / ${SCENES.length} • ${s.title}`;
+        ui.sceneTag.textContent = s.tag;
+        ui.speakerLabel.textContent = s.speaker;
+        ui.storyText.textContent = s.text;
+        ui.btnOpenLetterQuick.classList.toggle('hidden', s.id < 13);
+
+        Array.from(ui.timelineDots.children).forEach((dot, i) => {
+          dot.className = i === state.sceneIndex
+            ? 'h-2.5 w-5 rounded-full bg-amber-300 transition-all'
+            : 'h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all';
         });
       }
 
-      // Characters (Truc slightly taller than Diep)
-      const trucX = w * scene.truc.x;
-      const trucY = h * scene.truc.y;
-      const diepX = state.holdHands && (scene.mode === 'holdHands' || scene.id >= 6) ? trucX + 58 : w * scene.diep.x;
-      const diepY = h * scene.diep.y;
-
-      // Holding hands glowing ribbon + hearts
-      if (state.holdHands && scene.id >= 6) {
-        ctx.save();
-        ctx.strokeStyle = 'rgba(255, 182, 213, 0.85)';
-        ctx.lineWidth = 3.5;
-        ctx.shadowColor = '#ff7eb3';
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.moveTo(trucX + 12, trucY - 58);
-        ctx.quadraticCurveTo((trucX + diepX) / 2, trucY - 48, diepX - 10, diepY - 58);
-        ctx.stroke();
-        ctx.restore();
-        if (Math.random() < 0.05) spawnHearts((trucX + diepX) / 2, trucY - 72, 1);
+      function buildTimelineDots() {
+        ui.timelineDots.innerHTML = '';
+        SCENES.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `Cảnh ${s.id}: ${s.title}`;
+          btn.addEventListener('click', () => goToScene(i));
+          ui.timelineDots.appendChild(btn);
+        });
       }
 
-      drawCharacter({
-        x: trucX, y: trucY, scale: 1.05, isTruc: true,
-        action: scene.truc.action, expr: scene.truc.expr, facing: scene.truc.facing,
-        t, hasFlower: scene.mode === 'flower'
+      function buildOverviewGrid() {
+        ui.overviewGrid.innerHTML = SCENES.map((s, i) => `
+          <button type="button" data-idx="${i}" class="text-left rounded-2xl p-3 bg-white/10 hover:bg-white/20 border border-white/10 transition">
+            <div class="text-[11px] text-amber-200 font-semibold">Cảnh ${s.id} • ${escapeHtml(s.tag)}</div>
+            <div class="text-sm font-medium mt-0.5">${escapeHtml(s.title)}</div>
+          </button>
+        `).join('');
+
+        ui.overviewGrid.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goToScene(Number(btn.dataset.idx));
+            ui.overviewModal.classList.add('hidden');
+            ui.overviewModal.classList.remove('flex');
+          });
+        });
+      }
+
+      function openModal(el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      // Canvas click interaction for holiday objects
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        const hit = (key) => {
+          const box = state.hitboxes[key];
+          return box && px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+        };
+
+        if (hit('gift')) {
+          nextWish('gift');
+          openModal(ui.letterModal);
+          return;
+        }
+        if (hit('star')) {
+          nextWish('star');
+          return;
+        }
+        if (hit('tree')) {
+          nextWish('tree');
+          return;
+        }
+        if (hit('house')) {
+          nextWish('house');
+          return;
+        }
+        if (hit('snowman')) {
+          nextWish('snowman');
+          return;
+        }
+        if (hit('shootingStar') && state.sceneIndex === 9) {
+          spawnShootingStar();
+          nextWish('shootingStar');
+        }
       });
 
-      drawCharacter({
-        x: diepX, y: diepY, scale: 0.96, isTruc: false,
-        action: scene.diep.action, expr: scene.diep.expr, facing: scene.diep.facing,
-        t, hasFlower: false
+      // Buttons
+      document.getElementById('btnStart').addEventListener('click', () => {
+        goToScene(1);
+        if (!carol.playing) {
+          carol.toggle();
+          ui.musicIcon.textContent = '🔊';
+        }
+      });
+      document.getElementById('btnPrev').addEventListener('click', () => goToScene(state.sceneIndex - 1));
+      document.getElementById('btnNext').addEventListener('click', () => goToScene(state.sceneIndex + 1));
+
+      document.getElementById('btnSky').addEventListener('click', () => {
+        state.isNight = !state.isNight;
+        syncThemeClasses();
+        showWishToast(state.isNight ? '🌙 Đã chuyển sang cảnh phố đêm tuyết rơi.' : '☀️ Đã chuyển sang ban ngày mùa đông.');
       });
 
-      // Hearts
-      for (let i = particles.hearts.length - 1; i >= 0; i--) {
-        const ht = particles.hearts[i];
-        ctx.save();
-        ctx.globalAlpha = ht.alpha;
-        ctx.fillStyle = '#ff7eb3';
-        ctx.font = `${ht.size}px sans-serif`;
-        ctx.fillText('♥', ht.x, ht.y);
-        ctx.restore();
-        ht.x += ht.vx; ht.y += ht.vy; ht.alpha -= 0.015;
-        if (ht.alpha <= 0) particles.hearts.splice(i, 1);
-      }
-
-      // Fireworks
-      for (let i = particles.fireworks.length - 1; i >= 0; i--) {
-        const fw = particles.fireworks[i];
-        ctx.save();
-        ctx.globalAlpha = fw.alpha;
-        ctx.fillStyle = fw.color;
-        ctx.beginPath(); ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-        fw.x += fw.vx; fw.y += fw.vy; fw.vy += 0.04; fw.alpha -= 0.02;
-        if (fw.alpha <= 0) particles.fireworks.splice(i, 1);
-      }
-
-      // Multi-layer Snow
-      particles.snow.forEach(sn => {
-        ctx.save();
-        ctx.globalAlpha = 0.45 + sn.layer * 0.5;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(sn.x, sn.y, sn.r, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-        sn.x += sn.vx + Math.sin(t * 0.001 + sn.layer * 6) * 0.25;
-        sn.y += sn.vy * (scene.mode === 'bridge' ? 1.45 : 1);
-        if (sn.y > h) { sn.y = -6; sn.x = Math.random() * w; }
-        if (sn.x < 0) sn.x = w;
-        if (sn.x > w) sn.x = 0;
+      document.getElementById('btnStroll').addEventListener('click', () => {
+        state.isNight = true;
+        syncThemeClasses();
+        goToScene(10); // Cảnh 11: Dạo phố đêm ngắm đèn
+        showWishToast('🏙️ Hai đứa đang nắm tay nhau ngắm phố đêm tuyết rơi.');
       });
 
-      requestAnimationFrame(renderLoop);
-    }
-
-    // Canvas click interactions (stars, objects, gift, fireworks)
-    canvas.addEventListener('click', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-
-      // Gift hit
-      if (hitboxes.gift && px >= hitboxes.gift.x && px <= hitboxes.gift.x + hitboxes.gift.w && py >= hitboxes.gift.y && py <= hitboxes.gift.y + hitboxes.gift.h) {
-        openGiftWish();
-        return;
-      }
-      // Tree hit
-      if (hitboxes.tree && px >= hitboxes.tree.x && px <= hitboxes.tree.x + hitboxes.tree.w && py >= hitboxes.tree.y && py <= hitboxes.tree.y + hitboxes.tree.h) {
-        state.treeBoost = (state.treeBoost + 1) % 5;
-        audio.playChime(1046, 0.22, 0.06);
-        spawnFirework(px, py, ['#fde047', '#ff7eb3', '#4ade80']);
-        showObjectBubble('🎄 Cây thông lấp lánh thêm đèn! Ước gì Diệp luôn cười tươi như vậy.');
-        return;
-      }
-      // House hit
-      if (hitboxes.house && px >= hitboxes.house.x && px <= hitboxes.house.x + hitboxes.house.w && py >= hitboxes.house.y && py <= hitboxes.house.y + hitboxes.house.h) {
-        state.houseWarmth = (state.houseWarmth + 1) % 4;
-        audio.playChime(659, 0.22, 0.05);
-        showObjectBubble('🏠 Cửa sổ vàng bật sáng ấm áp — có bánh quy gừng và ca cao nóng cho hai đứa!');
-        return;
-      }
-      // Snowman hit
-      if (hitboxes.snowman && px >= hitboxes.snowman.x && px <= hitboxes.snowman.x + hitboxes.snowman.w && py >= hitboxes.snowman.y && py <= hitboxes.snowman.y + hitboxes.snowman.h) {
-        state.snowmanCheer++;
-        audio.playChime(784, 0.2, 0.05);
-        spawnHearts(px, py - 20, 5);
-        showObjectBubble('⛄ Người Tuyết: “Bà Diệp ơi, Trúc nãy giờ khen bà xinh lắm á!”');
-        return;
-      }
-      // Star hit
-      const starHit = hitboxes.stars.find(s => Math.hypot(px - s.x, py - s.y) <= s.r + 6);
-      if (starHit) {
-        audio.playChime(1318, 0.25, 0.06);
-        spawnFirework(starHit.x, starHit.y);
-        showObjectBubble(`⭐ ${starHit.wish}`);
-        return;
-      }
-
-      // Default mini sparkle
-      audio.playChime(880, 0.14, 0.04);
-      spawnFirework(px, py, ['#ff9ec4', '#ffd166', '#fff']);
-    });
-
-    // =========================================================================
-    // 5. Scene Rendering & Controls
-    // =========================================================================
-    function renderSceneStrip() {
-      const strip = document.getElementById('sceneStrip');
-      strip.innerHTML = SCENES.map((sc, i) => `
-        <button data-sc="${i}" class="btn-chip px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${i === state.sceneIndex ? 'active' : ''}">
-          ${sc.id}. ${sc.title}
-        </button>
-      `).join('');
-      strip.querySelectorAll('[data-sc]').forEach(btn => {
-        btn.addEventListener('click', () => goToScene(Number(btn.getAttribute('data-sc'))));
+      document.getElementById('btnMusic').addEventListener('click', () => {
+        const playing = carol.toggle();
+        ui.musicIcon.textContent = playing ? '🔊' : '🎵';
+        showWishToast(playing ? '🎶 Đang phát nhạc Giáng sinh nhẹ nhàng.' : '🔇 Đã tắt nhạc Noel.');
       });
-    }
 
-    function openGiftWish() {
-      state.giftOpened = true;
-      saveState();
-      const wish = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất';
-      document.getElementById('giftWishText').textContent = wish;
-      document.getElementById('giftStatus').textContent = 'Đã mở quà ✨';
-      spawnFirework(canvas.clientWidth * 0.72, canvas.clientHeight * 0.65, ['#ffd166', '#ff7eb3', '#38bdf8', '#fff']);
-      audio.playChime(1046, 0.35, 0.08);
-      showToast('🎁 Đã mở hộp quà Giáng sinh cho Diệp!', 'gold');
-      showObjectBubble('🎁 ' + wish);
-    }
-
-    function goToScene(index) {
-      state.sceneIndex = Math.max(0, Math.min(SCENES.length - 1, index));
-      state.started = true;
-      saveState();
-
-      const sc = SCENES[state.sceneIndex];
-      document.getElementById('sceneCounter').textContent = `Cảnh ${sc.id} / ${SCENES.length}`;
-      document.getElementById('sceneBadge').textContent = sc.badge;
-      document.getElementById('speakerTag').textContent = sc.speaker;
-      document.getElementById('moodTag').textContent = `Biểu cảm: ${sc.mood}`;
-      document.getElementById('dialogueText').textContent = sc.text;
-
-      document.getElementById('startOverlay').classList.toggle('hidden', state.started && state.sceneIndex !== 0);
-      document.getElementById('openGiftBtn').classList.toggle('hidden', sc.id !== 13);
-
-      if (sc.mode === 'hearts') {
-        spawnHearts(canvas.clientWidth * 0.5, canvas.clientHeight * 0.62, 12);
-      }
-      if (sc.mode === 'stars' || sc.mode === 'cityscape') {
-        spawnFirework(canvas.clientWidth * 0.5, canvas.clientHeight * 0.25);
-      }
-
-      renderSceneStrip();
-      const activeBtn = document.querySelector(`#sceneStrip [data-sc="${state.sceneIndex}"]`);
-      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-
-    function setSky(sky) {
-      state.sky = sky;
-      saveState();
-      document.querySelectorAll('[data-sky]').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-sky') === sky);
+      ui.volumeSlider.addEventListener('input', (e) => {
+        carol.volume = Number(e.target.value);
       });
-      showToast(`Đã chuyển bầu trời: ${sky === 'night' ? 'Đêm lấp lánh' : sky === 'sunset' ? 'Hoàng hôn' : 'Ban ngày'}`);
-    }
 
-    // Event bindings
-    document.getElementById('startStoryBtn').addEventListener('click', () => {
-      document.getElementById('startOverlay').classList.add('hidden');
-      goToScene(1);
-    });
-    document.getElementById('quickViewCityBtn').addEventListener('click', () => {
-      document.getElementById('startOverlay').classList.add('hidden');
-      setSky('night');
-      goToScene(11);
-    });
-    document.getElementById('prevBtn').addEventListener('click', () => goToScene(state.sceneIndex - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => goToScene(state.sceneIndex + 1));
-    document.getElementById('jumpGiftBtn').addEventListener('click', () => goToScene(12));
-    document.getElementById('goLetterBtn').addEventListener('click', () => goToScene(13));
-    document.getElementById('openGiftBtn').addEventListener('click', openGiftWish);
+      document.getElementById('btnOverview').addEventListener('click', () => openModal(ui.overviewModal));
+      document.getElementById('closeOverview').addEventListener('click', () => closeModal(ui.overviewModal));
 
-    document.querySelectorAll('[data-sky]').forEach(btn => {
-      btn.addEventListener('click', () => setSky(btn.getAttribute('data-sky')));
-    });
+      document.getElementById('btnMailbox').addEventListener('click', () => openModal(ui.mailboxModal));
+      document.getElementById('closeMailbox').addEventListener('click', () => closeModal(ui.mailboxModal));
 
-    document.getElementById('musicBtn').addEventListener('click', () => {
-      const isOn = audio.toggle();
-      document.getElementById('musicLabel').textContent = isOn ? 'Nhạc Noel: Bật' : 'Nhạc Noel: Tắt';
-      showToast(isOn ? '🎵 Đang phát giai điệu Giáng sinh nhẹ nhàng' : 'Đã tắt nhạc Noel');
-    });
-
-    document.getElementById('starBurstBtn').addEventListener('click', () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      spawnFirework(w * 0.3, h * 0.24);
-      spawnFirework(w * 0.72, h * 0.22);
-      audio.playChime(1174, 0.25, 0.06);
-      const wish = STAR_WISHES[Math.floor(Math.random() * STAR_WISHES.length)];
-      showObjectBubble('⭐ ' + wish);
-    });
-
-    document.getElementById('holdHandsBtn').addEventListener('click', () => {
-      state.holdHands = !state.holdHands;
-      saveState();
-      document.getElementById('holdHandsLabel').textContent = state.holdHands ? 'Nắm tay: Bật' : 'Nắm tay: Tắt';
-      if (state.holdHands) spawnHearts(canvas.clientWidth * 0.5, canvas.clientHeight * 0.65, 8);
-      showToast(state.holdHands ? '🤝 Trúc & Diệp đang nắm tay nhau!' : 'Đã buông tay tạm thời');
-    });
-
-    document.getElementById('zoomCityBtn').addEventListener('click', () => {
-      state.zoomCity = !state.zoomCity;
-      document.getElementById('zoomCityLabel').textContent = state.zoomCity ? 'Thu nhỏ' : 'Ngắm phố';
-      showToast(state.zoomCity ? '🔭 Đang phóng to ngắm phố đêm' : 'Đã trở về khung cảnh chuẩn');
-    });
-
-    // Message Vault Form
-    document.getElementById('messageForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('msgInput');
-      const author = (document.getElementById('msgAuthor').value || 'Đào Thị Ngọc Diệp').trim();
-      const tag = document.getElementById('msgTag').value;
-      const text = input.value.trim();
-      if (!text) {
-        showToast('Bà nhập vài chữ trước khi gửi cho Trúc nha!');
-        return;
-      }
-      state.messages.unshift({
-        id: Date.now(),
-        author,
-        tag,
-        text,
-        time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      document.getElementById('btnOpenLetterQuick').addEventListener('click', () => openModal(ui.letterModal));
+      document.getElementById('closeLetter').addEventListener('click', () => closeModal(ui.letterModal));
+      document.getElementById('btnLetterCloseBottom').addEventListener('click', () => closeModal(ui.letterModal));
+      document.getElementById('btnLetterReply').addEventListener('click', () => {
+        closeModal(ui.letterModal);
+        openModal(ui.mailboxModal);
       });
-      saveMessages();
-      renderMessages();
-      input.value = '';
-      spawnHearts(canvas.clientWidth * 0.5, canvas.clientHeight * 0.6, 8);
-      showToast('💌 Đã lưu tin nhắn gửi Trúc!');
-    });
 
-    document.getElementById('copyAllBtn').addEventListener('click', () => {
-      const txt = state.messages.map(m => `[${m.time}] ${m.author} (${m.tag}): ${m.text}`).join('\n');
-      const ta = document.createElement('textarea');
-      ta.value = txt || 'Chưa có tin nhắn.';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast('📋 Đã sao chép toàn bộ tin nhắn!');
-    });
+      ui.messageForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = ui.messageInput.value.trim();
+        if (!text) return;
+        state.messages.push({
+          text,
+          time: new Date().toLocaleString('vi-VN')
+        });
+        saveMessages();
+        ui.messageInput.value = '';
+        showWishToast('💌 Đã lưu tin nhắn gửi Trúc!');
+      });
 
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.messages, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'tin-nhan-diep-gui-truc.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('⬇️ Đã xuất file JSON tin nhắn!');
-    });
+      document.getElementById('btnCopyMessages').addEventListener('click', () => {
+        if (!state.messages.length) return;
+        const formatted = state.messages.map((m) => `[${m.time}] ${m.text}`).join('\n\n');
+        const ta = document.createElement('textarea');
+        ta.value = formatted;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showWishToast('📋 Đã sao chép tin nhắn vào clipboard.');
+      });
 
-    // Init
-    window.addEventListener('resize', resizeCanvas);
-    loadState();
-    resizeCanvas();
-    renderMessages();
-    setSky(state.sky || 'night');
-    goToScene(state.sceneIndex || 0);
-    if (state.giftOpened) {
-      document.getElementById('giftStatus').textContent = 'Đã mở quà ✨';
-      document.getElementById('giftWishText').textContent = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất';
-    }
-    window.onload = () => requestAnimationFrame(renderLoop);
+      document.getElementById('btnDownloadMessages').addEventListener('click', () => {
+        if (!state.messages.length) return;
+        const formatted = state.messages.map((m) => `[${m.time}] ${m.text}`).join('\n\n');
+        const blob = new Blob([formatted], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tin-nhan-diep-gui-truc.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        showWishToast('💾 Đã tải file tin nhắn .txt.');
+      });
+
+      // Boot
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      resizeCanvas();
+      initParticles();
+      buildTimelineDots();
+      buildOverviewGrid();
+      loadMessages();
+      syncThemeClasses();
+      goToScene(0);
+      requestAnimationFrame(render);
+    })();
   </script>
 </body>
 </html>
