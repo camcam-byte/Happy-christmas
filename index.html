@@ -1289,7 +1289,7 @@
         state.snowmanCheer++;
         audio.playChime(784, 0.2, 0.05);
         spawnHearts(px, py - 20, 5);
-        showObjectBubble('⛄ Người Tuyết: “Bà Diệp ơi, Trúc ngáo nãy giờ khen bà xinh lắm á!”');
+        showObjectBubble('⛄ Người Tuyết: “Bà Diệp ơi, Trúc nãy giờ khen bà xinh lắm á!”');
         return;
       }
       // Star hit
@@ -1324,7 +1324,7 @@
     function openGiftWish() {
       state.giftOpened = true;
       saveState();
-      const wish = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất — và nhớ là có gì khó chịu cứ nói với tui nha!';
+      const wish = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất';
       document.getElementById('giftWishText').textContent = wish;
       document.getElementById('giftStatus').textContent = 'Đã mở quà ✨';
       spawnFirework(canvas.clientWidth * 0.72, canvas.clientHeight * 0.65, ['#ffd166', '#ff7eb3', '#38bdf8', '#fff']);
@@ -1475,7 +1475,7 @@
     goToScene(state.sceneIndex || 0);
     if (state.giftOpened) {
       document.getElementById('giftStatus').textContent = 'Đã mở quà ✨';
-      document.getElementById('giftWishText').textContent = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất — và nhớ là có gì khó chịu cứ nói với tui nha!';
+      document.getElementById('giftWishText').textContent = 'Chúc Đào Thị Ngọc Diệp một mùa Giáng sinh thật rực rỡ, bình yên và đủ đầy. Dù Trúc hơi ngáo, hơi khùng nhưng lúc nào cũng mong bà hạnh phúc nhất';
     }
     window.onload = () => requestAnimationFrame(renderLoop);
   </script>
